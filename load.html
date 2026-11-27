@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALYZ PLAY</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+  :root{
+    --red:#E8001C;
+    --red-dim:#A80014;
+    --red-glow:rgba(232,0,28,0.4);
+    --black:#0A0A0A;
+    --black-soft:#111111;
+    --glass:rgba(255,255,255,0.05);
+    --glass-border:rgba(255,255,255,0.08);
+    --text:#F0F0F0;
+    --text-dim:#888;
+  }
+  html,body{height:100%;overflow:hidden;background:var(--black)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-height:100vh;position:relative;
+  }
+
+  /* Animated background */
+  .bg-layer{
+    position:fixed;inset:0;z-index:0;
+    background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,0,28,0.18) 0%, transparent 70%),
+               radial-gradient(ellipse 60% 40% at 80% 100%, rgba(180,0,20,0.12) 0%, transparent 60%),
+               var(--black);
+  }
+  .bg-grid{
+    position:fixed;inset:0;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+    background-size:60px 60px;
+    mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 100%);
+  }
+  .orb{
+    position:fixed;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;pointer-events:none;
+  }
+  .orb-1{width:400px;height:400px;background:rgba(232,0,28,0.15);top:-100px;left:-100px;animation-delay:0s}
+  .orb-2{width:300px;height:300px;background:rgba(180,0,14,0.1);bottom:-80px;right:-80px;animation-delay:4s}
+  @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+
+  /* Content */
+  .wrap{position:relative;z-index:10;text-align:center;max-width:620px;padding:40px 24px}
+
+  /* Logo */
+  .logo-wrap{margin-bottom:48px;display:inline-flex;align-items:center;gap:14px}
+  .logo-mark{
+    width:52px;height:52px;border-radius:14px;
+    background:linear-gradient(135deg,var(--red),#ff2a44);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 0 32px var(--red-glow),0 4px 16px rgba(0,0,0,0.5);
+    flex-shrink:0;
+  }
+  .logo-mark svg{width:28px;height:28px;fill:#fff}
+  .logo-text{font-size:28px;font-weight:700;letter-spacing:-0.5px;color:var(--text)}
+  .logo-text span{color:var(--red)}
+
+  /* Greeting */
+  .greeting{
+    font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--red);margin-bottom:20px;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .greeting::before,.greeting::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--red))}
+  .greeting::after{background:linear-gradient(90deg,var(--red),transparent)}
+
+  .headline{
+    font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.1;
+    color:var(--text);margin-bottom:20px;letter-spacing:-1.5px;
+  }
+  .headline .accent{
+    background:linear-gradient(90deg,var(--red),#ff4d60);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+
+  .subtitle{
+    font-size:16px;line-height:1.65;color:var(--text-dim);margin-bottom:40px;font-weight:400;
+  }
+
+  /* Genre badges */
+  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:48px}
+  .badge{
+    padding:6px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0.3px;
+    border:1px solid var(--glass-border);color:var(--text-dim);
+    background:var(--glass);backdrop-filter:blur(12px);
+    transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .badge.hot{border-color:rgba(232,0,28,0.4);color:rgba(255,100,100,0.9);background:rgba(232,0,28,0.08)}
+
+  /* Liquid glass card */
+  .glass-card{
+    background:rgba(255,255,255,0.04);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:24px;
+    padding:32px;
+    backdrop-filter:blur(24px);
+    -webkit-backdrop-filter:blur(24px);
+    margin-bottom:36px;
+    box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+  .card-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .card-stat{text-align:center}
+  .card-stat-num{font-size:26px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+  .card-stat-num span{color:var(--red)}
+  .card-stat-label{font-size:11px;color:var(--text-dim);margin-top:2px;font-weight:500}
+  .divider{width:1px;background:rgba(255,255,255,0.07);border-radius:1px}
+
+  /* CTA button */
+  .btn-enter{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 40px;border-radius:999px;border:none;cursor:pointer;
+    background:linear-gradient(135deg,var(--red),#c8001a);
+    color:#fff;font-size:16px;font-weight:700;letter-spacing:0.2px;
+    font-family:inherit;
+    box-shadow:0 0 40px rgba(232,0,28,0.35),0 4px 20px rgba(0,0,0,0.4);
+    transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    position:relative;overflow:hidden;
+  }
+  .btn-enter::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+    pointer-events:none;
+  }
+  .btn-enter:active{transform:scale(0.96)}
+  .btn-enter svg{width:18px;height:18px;fill:#fff;transition:transform 0.3s}
+
+  .footer-note{margin-top:28px;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:0.3px}
+
+  /* Loading bar at top */
+  .topbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--red),#ff4d60);animation:topbar 1.4s ease-out forwards;z-index:100}
+  @keyframes topbar{0%{width:0}60%{width:70%}100%{width:100%;opacity:0}}
+
+  /* Entrance animation */
+  .wrap>*{opacity:0;transform:translateY(24px);animation:fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards}
+  .logo-wrap{animation-delay:0.2s}
+  .greeting{animation-delay:0.35s}
+  .headline{animation-delay:0.45s}
+  .subtitle{animation-delay:0.55s}
+  .badges{animation-delay:0.65s}
+  .glass-card{animation-delay:0.72s}
+  .btn-enter{animation-delay:0.82s}
+  .footer-note{animation-delay:0.9s}
+  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<div class="bg-layer"></div>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="topbar"></div>
+
+<div class="wrap">
+  <div class="logo-wrap">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+    <div class="logo-text">ALYZ <span>PLAY</span></div>
+  </div>
+
+  <div class="greeting">Selamat Datang</div>
+
+  <h1 class="headline">Nonton Anime<br><span class="accent">Favoritmu</span> Disini</h1>
+
+  <p class="subtitle">
+    Streaming anime petualangan, komedi seru, dan school life
+    langsung di browser tanpa redirect — pengalaman nonton yang bersih dan cepat.
+  </p>
+
+  <div class="badges">
+    <span class="badge hot">Petualangan</span>
+    <span class="badge hot">Seru & Action</span>
+    <span class="badge">Comedy</span>
+    <span class="badge">School Life</span>
+    <span class="badge">Fantasy</span>
+    <span class="badge">Free</span>
+  </div>
+
+  <div class="glass-card">
+    <div class="card-row">
+      <div class="card-stat">
+        <div class="card-stat-num">17<span>+</span></div>
+        <div class="card-stat-label">Episode Tersedia</div>
+      </div>
+      <div class="divider"></div>
+      <div class="card-stat">
+        <div class="card-stat-num"><span>HD</span></div>
+        <div class="card-stat-label">Kualitas Video</div>
+      </div>
+      <div class="divider"></div>
+      <div class="card-stat">
+        <div class="card-stat-num">0<span>Rp</span></div>
+        <div class="card-stat-label">Gratis Selamanya</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-enter" onclick="goHome()">
+    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    Mulai Nonton
+  </button>
+
+  <div class="footer-note">ALYZ PLAY — Platform Streaming Anime</div>
+</div>
+
+<script>
+function goHome(){
+  document.body.style.opacity='0';
+  document.body.style.transition='opacity 0.4s ease';
+  setTimeout(()=>{ window.location.href='index.html'; },400);
+}
+</script>
+</body>
+</html>
