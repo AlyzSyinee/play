@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ALYZ PLAY</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
@@ -11,17 +11,22 @@
     --red-dim:#A80014;
     --red-glow:rgba(232,0,28,0.4);
     --black:#0A0A0A;
-    --black-soft:#111111;
     --glass:rgba(255,255,255,0.05);
     --glass-border:rgba(255,255,255,0.08);
     --text:#F0F0F0;
     --text-dim:#888;
   }
-  html,body{height:100%;overflow:hidden;background:var(--black)}
+  html,body{height:100%;background:var(--black);overflow:hidden}
   body{
     font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
-    min-height:100vh;position:relative;
+    /* INI KUNCINYA BIAR PAS CHROME */
+    height:100vh;
+    height:100dvh;
+    height:100svh;
+    min-height:100dvh;
+    position:relative;
+    overflow:hidden;
   }
 
   /* Animated background */
@@ -37,42 +42,51 @@
                      linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
     background-size:60px 60px;
     mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 100%);
   }
-  .orb{
-    position:fixed;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;pointer-events:none;
-  }
-  .orb-1{width:400px;height:400px;background:rgba(232,0,28,0.15);top:-100px;left:-100px;animation-delay:0s}
+  .orb{position:fixed;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;pointer-events:none}
+  .orb-1{width:400px;height:400px;background:rgba(232,0,28,0.15);top:-100px;left:-100px}
   .orb-2{width:300px;height:300px;background:rgba(180,0,14,0.1);bottom:-80px;right:-80px;animation-delay:4s}
   @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
 
-  /* Content */
-  .wrap{position:relative;z-index:10;text-align:center;max-width:620px;padding:40px 24px}
+  /* Content - PAS LAYAR */
+  .wrap{
+    position:relative;z-index:10;text-align:center;
+    width:100%;max-width:620px;
+    /* Biar gak mentok atas bawah Chrome */
+    padding:12px 20px;
+    padding-top:calc(12px + env(safe-area-inset-top));
+    padding-bottom:calc(12px + env(safe-area-inset-bottom));
+    max-height:100dvh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:0;
+  }
 
-  /* Logo */
-  .logo-wrap{margin-bottom:48px;display:inline-flex;align-items:center;gap:14px}
+  /* Logo - dibuat lebih compact */
+  .logo-wrap{margin-bottom:clamp(14px,3vh,28px);display:inline-flex;align-items:center;gap:12px}
   .logo-mark{
-    width:52px;height:52px;border-radius:14px;
+    width:clamp(40px,6vh,52px);height:clamp(40px,6vh,52px);border-radius:13px;
     background:linear-gradient(135deg,var(--red),#ff2a44);
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 0 32px var(--red-glow),0 4px 16px rgba(0,0,0,0.5);
     flex-shrink:0;
   }
-  .logo-mark svg{width:28px;height:28px;fill:#fff}
-  .logo-text{font-size:28px;font-weight:700;letter-spacing:-0.5px;color:var(--text)}
+  .logo-mark svg{width:24px;height:24px;fill:#fff}
+  .logo-text{font-size:clamp(22px,3.5vh,28px);font-weight:700;letter-spacing:-0.5px;color:var(--text)}
   .logo-text span{color:var(--red)}
 
-  /* Greeting */
   .greeting{
-    font-size:13px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--red);margin-bottom:20px;
-    display:inline-flex;align-items:center;gap:8px;
+    font-size:clamp(11px,1.5vh,13px);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
+    color:var(--red);margin-bottom:clamp(8px,1.5vh,14px);
+    display:flex;align-items:center;gap:8px;width:100%;max-width:320px;
   }
   .greeting::before,.greeting::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--red))}
   .greeting::after{background:linear-gradient(90deg,var(--red),transparent)}
 
   .headline{
-    font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.1;
-    color:var(--text);margin-bottom:20px;letter-spacing:-1.5px;
+    /* AUTO NGECILIN KALO LAYAR PENDEK */
+    font-size:clamp(28px,5.5vh,52px);font-weight:800;line-height:1.05;
+    color:var(--text);margin-bottom:clamp(10px,1.8vh,20px);letter-spacing:-1.2px;
   }
   .headline .accent{
     background:linear-gradient(90deg,var(--red),#ff4d60);
@@ -80,63 +94,55 @@
   }
 
   .subtitle{
-    font-size:16px;line-height:1.65;color:var(--text-dim);margin-bottom:40px;font-weight:400;
+    font-size:clamp(13px,2vh,16px);line-height:1.55;color:var(--text-dim);
+    margin-bottom:clamp(16px,3vh,28px);font-weight:400;max-width:480px;
   }
 
-  /* Genre badges */
-  .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:48px}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:clamp(16px,3vh,28px);max-width:500px}
   .badge{
-    padding:6px 16px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:0.3px;
+    padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.3px;
     border:1px solid var(--glass-border);color:var(--text-dim);
     background:var(--glass);backdrop-filter:blur(12px);
-    transition:all 0.3s cubic-bezier(0.34,1.56,0.64,1);
   }
   .badge.hot{border-color:rgba(232,0,28,0.4);color:rgba(255,100,100,0.9);background:rgba(232,0,28,0.08)}
 
-  /* Liquid glass card */
   .glass-card{
     background:rgba(255,255,255,0.04);
     border:1px solid rgba(255,255,255,0.08);
-    border-radius:24px;
-    padding:32px;
+    border-radius:20px;
+    padding:clamp(16px,2.5vh,24px) clamp(16px,3vw,28px);
     backdrop-filter:blur(24px);
     -webkit-backdrop-filter:blur(24px);
-    margin-bottom:36px;
+    margin-bottom:clamp(18px,3.5vh,30px);
     box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.08);
+    width:100%;max-width:520px;
   }
-  .card-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+  .card-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}
   .card-stat{text-align:center}
-  .card-stat-num{font-size:26px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+  .card-stat-num{font-size:clamp(20px,3vh,26px);font-weight:800;color:var(--text);letter-spacing:-0.5px}
   .card-stat-num span{color:var(--red)}
-  .card-stat-label{font-size:11px;color:var(--text-dim);margin-top:2px;font-weight:500}
-  .divider{width:1px;background:rgba(255,255,255,0.07);border-radius:1px}
+  .card-stat-label{font-size:10px;color:var(--text-dim);margin-top:2px;font-weight:500}
+  .divider{width:1px;height:36px;background:rgba(255,255,255,0.07)}
 
-  /* CTA button */
   .btn-enter{
     display:inline-flex;align-items:center;gap:10px;
-    padding:16px 40px;border-radius:999px;border:none;cursor:pointer;
+    padding:clamp(13px,2vh,16px) clamp(28px,4vw,40px);border-radius:999px;border:none;cursor:pointer;
     background:linear-gradient(135deg,var(--red),#c8001a);
-    color:#fff;font-size:16px;font-weight:700;letter-spacing:0.2px;
+    color:#fff;font-size:clamp(14px,2vh,16px);font-weight:700;letter-spacing:0.2px;
     font-family:inherit;
     box-shadow:0 0 40px rgba(232,0,28,0.35),0 4px 20px rgba(0,0,0,0.4);
     transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
     position:relative;overflow:hidden;
   }
-  .btn-enter::before{
-    content:'';position:absolute;inset:0;
-    background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
-    pointer-events:none;
-  }
+  .btn-enter::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);pointer-events:none}
   .btn-enter:active{transform:scale(0.96)}
-  .btn-enter svg{width:18px;height:18px;fill:#fff;transition:transform 0.3s}
+  .btn-enter svg{width:18px;height:18px;fill:#fff}
 
-  .footer-note{margin-top:28px;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:0.3px}
+  .footer-note{margin-top:clamp(14px,2.5vh,24px);font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.3px}
 
-  /* Loading bar at top */
   .topbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--red),#ff4d60);animation:topbar 1.4s ease-out forwards;z-index:100}
   @keyframes topbar{0%{width:0}60%{width:70%}100%{width:100%;opacity:0}}
 
-  /* Entrance animation */
   .wrap>*{opacity:0;transform:translateY(24px);animation:fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards}
   .logo-wrap{animation-delay:0.2s}
   .greeting{animation-delay:0.35s}
@@ -147,6 +153,27 @@
   .btn-enter{animation-delay:0.82s}
   .footer-note{animation-delay:0.9s}
   @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+
+  /* HP KECIL / LAYAR PENDEK - CHROME ANDROID */
+  @media (max-height: 650px){
+    .subtitle{display:none}
+    .badges{margin-bottom:12px}
+    .badges .badge:nth-child(n+5){display:none}
+    .headline{font-size:30px;margin-bottom:10px}
+    .glass-card{padding:12px 16px;margin-bottom:16px}
+    .footer-note{margin-top:12px}
+  }
+  @media (max-height: 550px){
+    .badges{display:none}
+    .greeting{margin-bottom:6px}
+    .logo-wrap{margin-bottom:10px}
+    .glass-card{margin-bottom:12px}
+  }
+  @media (max-width: 380px){
+    .wrap{padding-left:14px;padding-right:14px}
+    .card-row{gap:6px}
+    .card-stat-label{font-size:9px}
+  }
 </style>
 </head>
 <body>
@@ -206,7 +233,7 @@
     Mulai Nonton
   </button>
 
-  <div class="footer-note">ALYZ PLAY — Platform Streaming Anime</div>
+  <div class="footer-note">ALYZ PLAY — Anime For You Alyz Dev is Real</div>
 </div>
 
 <script>
@@ -215,6 +242,14 @@ function goHome(){
   document.body.style.transition='opacity 0.4s ease';
   setTimeout(()=>{ window.location.href='index.html'; },400);
 }
+// Fix Chrome mobile address bar biar bener2 pas
+function fixH(){
+  let vh = window.innerHeight * 0.01;
+  document.documentElement.style.setProperty('--vh', vh + 'px');
+}
+window.addEventListener('resize', fixH);
+window.addEventListener('orientationchange', ()=> setTimeout(fixH, 200));
+fixH();
 </script>
 </body>
 </html>
