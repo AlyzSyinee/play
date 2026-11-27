@@ -2,254 +2,115 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>ALYZ PLAY</title>
 <style>
-  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-  :root{
-    --red:#E8001C;
-    --red-dim:#A80014;
-    --red-glow:rgba(232,0,28,0.4);
-    --black:#0A0A0A;
-    --glass:rgba(255,255,255,0.05);
-    --glass-border:rgba(255,255,255,0.08);
-    --text:#F0F0F0;
-    --text-dim:#888;
-  }
-  html,body{height:100%;background:var(--black);overflow:hidden}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    /* INI KUNCINYA BIAR PAS CHROME */
-    height:100vh;
-    height:100dvh;
-    height:100svh;
-    min-height:100dvh;
-    position:relative;
-    overflow:hidden;
-  }
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+:root{--red:#E8001C;--red-glow:rgba(232,0,28,0.4);--black:#090909;--text:#F0F0F0;--dim:#888}
+html,body{height:100%;overflow:hidden;background:var(--black)}
+body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif;display:flex;align-items:center;justify-content:center;position:relative}
 
-  /* Animated background */
-  .bg-layer{
-    position:fixed;inset:0;z-index:0;
-    background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,0,28,0.18) 0%, transparent 70%),
-               radial-gradient(ellipse 60% 40% at 80% 100%, rgba(180,0,20,0.12) 0%, transparent 60%),
-               var(--black);
-  }
-  .bg-grid{
-    position:fixed;inset:0;z-index:0;
-    background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
-                     linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
-    background-size:60px 60px;
-    mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 100%);
-    -webkit-mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 30%,transparent 100%);
-  }
-  .orb{position:fixed;border-radius:50%;filter:blur(80px);animation:float 8s ease-in-out infinite;pointer-events:none}
-  .orb-1{width:400px;height:400px;background:rgba(232,0,28,0.15);top:-100px;left:-100px}
-  .orb-2{width:300px;height:300px;background:rgba(180,0,14,0.1);bottom:-80px;right:-80px;animation-delay:4s}
-  @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.05)}}
+.bg{position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -5%,rgba(232,0,28,0.16) 0%,transparent 65%),var(--black)}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,0.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.022) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(ellipse 100% 100% at 50% 50%,black 20%,transparent 100%)}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none}
+.o1{width:420px;height:420px;background:rgba(232,0,28,0.13);top:-120px;left:-80px;animation:fl 9s ease-in-out infinite}
+.o2{width:280px;height:280px;background:rgba(160,0,14,0.09);bottom:-60px;right:-60px;animation:fl 7s ease-in-out infinite reverse}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}
 
-  /* Content - PAS LAYAR */
-  .wrap{
-    position:relative;z-index:10;text-align:center;
-    width:100%;max-width:620px;
-    /* Biar gak mentok atas bawah Chrome */
-    padding:12px 20px;
-    padding-top:calc(12px + env(safe-area-inset-top));
-    padding-bottom:calc(12px + env(safe-area-inset-bottom));
-    max-height:100dvh;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;
-    gap:0;
-  }
+.topbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--red),#ff3d55);animation:tb 1.5s ease-out forwards;z-index:100}
+@keyframes tb{0%{width:0}60%{width:70%}100%{width:100%;opacity:0}}
 
-  /* Logo - dibuat lebih compact */
-  .logo-wrap{margin-bottom:clamp(14px,3vh,28px);display:inline-flex;align-items:center;gap:12px}
-  .logo-mark{
-    width:clamp(40px,6vh,52px);height:clamp(40px,6vh,52px);border-radius:13px;
-    background:linear-gradient(135deg,var(--red),#ff2a44);
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 0 32px var(--red-glow),0 4px 16px rgba(0,0,0,0.5);
-    flex-shrink:0;
-  }
-  .logo-mark svg{width:24px;height:24px;fill:#fff}
-  .logo-text{font-size:clamp(22px,3.5vh,28px);font-weight:700;letter-spacing:-0.5px;color:var(--text)}
-  .logo-text span{color:var(--red)}
+.wrap{position:relative;z-index:10;text-align:center;max-width:600px;padding:36px 22px;width:100%}
 
-  .greeting{
-    font-size:clamp(11px,1.5vh,13px);font-weight:500;letter-spacing:1.5px;text-transform:uppercase;
-    color:var(--red);margin-bottom:clamp(8px,1.5vh,14px);
-    display:flex;align-items:center;gap:8px;width:100%;max-width:320px;
-  }
-  .greeting::before,.greeting::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--red))}
-  .greeting::after{background:linear-gradient(90deg,var(--red),transparent)}
+.logo{display:inline-flex;align-items:center;gap:13px;margin-bottom:44px}
+.lmark{width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,var(--red),#ff2a44);display:flex;align-items:center;justify-content:center;box-shadow:0 0 28px var(--red-glow),0 4px 14px rgba(0,0,0,0.5)}
+.lmark svg{width:26px;height:26px;fill:#fff}
+.ltxt{font-size:26px;font-weight:800;letter-spacing:-0.5px;color:var(--text)}
+.ltxt span{color:var(--red)}
 
-  .headline{
-    /* AUTO NGECILIN KALO LAYAR PENDEK */
-    font-size:clamp(28px,5.5vh,52px);font-weight:800;line-height:1.05;
-    color:var(--text);margin-bottom:clamp(10px,1.8vh,20px);letter-spacing:-1.2px;
-  }
-  .headline .accent{
-    background:linear-gradient(90deg,var(--red),#ff4d60);
-    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-  }
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--red);margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px}
+.eyebrow::before,.eyebrow::after{content:'';flex:0 0 40px;height:1px;background:linear-gradient(90deg,transparent,var(--red))}
+.eyebrow::after{background:linear-gradient(90deg,var(--red),transparent)}
 
-  .subtitle{
-    font-size:clamp(13px,2vh,16px);line-height:1.55;color:var(--text-dim);
-    margin-bottom:clamp(16px,3vh,28px);font-weight:400;max-width:480px;
-  }
+h1{font-size:clamp(30px,6.5vw,50px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;color:var(--text);margin-bottom:18px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),#ff4d60);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 
-  .badges{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:clamp(16px,3vh,28px);max-width:500px}
-  .badge{
-    padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0.3px;
-    border:1px solid var(--glass-border);color:var(--text-dim);
-    background:var(--glass);backdrop-filter:blur(12px);
-  }
-  .badge.hot{border-color:rgba(232,0,28,0.4);color:rgba(255,100,100,0.9);background:rgba(232,0,28,0.08)}
+.sub{font-size:15px;line-height:1.65;color:var(--dim);margin-bottom:36px;font-weight:400;max-width:420px;margin-left:auto;margin-right:auto}
 
-  .glass-card{
-    background:rgba(255,255,255,0.04);
-    border:1px solid rgba(255,255,255,0.08);
-    border-radius:20px;
-    padding:clamp(16px,2.5vh,24px) clamp(16px,3vw,28px);
-    backdrop-filter:blur(24px);
-    -webkit-backdrop-filter:blur(24px);
-    margin-bottom:clamp(18px,3.5vh,30px);
-    box-shadow:0 8px 32px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.08);
-    width:100%;max-width:520px;
-  }
-  .card-row{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:center}
-  .card-stat{text-align:center}
-  .card-stat-num{font-size:clamp(20px,3vh,26px);font-weight:800;color:var(--text);letter-spacing:-0.5px}
-  .card-stat-num span{color:var(--red)}
-  .card-stat-label{font-size:10px;color:var(--text-dim);margin-top:2px;font-weight:500}
-  .divider{width:1px;height:36px;background:rgba(255,255,255,0.07)}
+.genres{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:36px}
+.g{padding:5px 15px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,0.08);color:var(--dim);background:rgba(255,255,255,0.04);backdrop-filter:blur(10px)}
+.g.r{border-color:rgba(232,0,28,0.35);color:rgba(255,110,110,0.9);background:rgba(232,0,28,0.08)}
 
-  .btn-enter{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:clamp(13px,2vh,16px) clamp(28px,4vw,40px);border-radius:999px;border:none;cursor:pointer;
-    background:linear-gradient(135deg,var(--red),#c8001a);
-    color:#fff;font-size:clamp(14px,2vh,16px);font-weight:700;letter-spacing:0.2px;
-    font-family:inherit;
-    box-shadow:0 0 40px rgba(232,0,28,0.35),0 4px 20px rgba(0,0,0,0.4);
-    transition:all 0.25s cubic-bezier(0.34,1.56,0.64,1);
-    position:relative;overflow:hidden;
-  }
-  .btn-enter::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);pointer-events:none}
-  .btn-enter:active{transform:scale(0.96)}
-  .btn-enter svg{width:18px;height:18px;fill:#fff}
+.card{background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.07);border-radius:22px;padding:28px 24px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);margin-bottom:32px;box-shadow:0 8px 32px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.07)}
+.stats{display:grid;grid-template-columns:1fr 1px 1fr 1px 1fr;gap:0;align-items:center}
+.stat{text-align:center;padding:0 12px}
+.sn{font-size:24px;font-weight:800;color:var(--text);letter-spacing:-0.5px}
+.sn b{color:var(--red)}
+.sl{font-size:11px;color:var(--dim);margin-top:3px;font-weight:500}
+.div{background:rgba(255,255,255,0.07);height:36px;width:1px}
 
-  .footer-note{margin-top:clamp(14px,2.5vh,24px);font-size:11px;color:rgba(255,255,255,0.25);letter-spacing:0.3px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 38px;border-radius:999px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--red),#c8001a);color:#fff;font-size:15px;font-weight:700;letter-spacing:0.1px;font-family:inherit;box-shadow:0 0 36px rgba(232,0,28,0.32),0 4px 18px rgba(0,0,0,0.4);transition:transform 0.2s cubic-bezier(0.34,1.56,0.64,1);position:relative;overflow:hidden}
+.btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.14),transparent);pointer-events:none}
+.btn:active{transform:scale(0.95)}
+.btn svg{width:17px;height:17px;fill:#fff}
 
-  .topbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--red),#ff4d60);animation:topbar 1.4s ease-out forwards;z-index:100}
-  @keyframes topbar{0%{width:0}60%{width:70%}100%{width:100%;opacity:0}}
+.note{margin-top:24px;font-size:11px;color:rgba(255,255,255,0.18);letter-spacing:0.3px}
 
-  .wrap>*{opacity:0;transform:translateY(24px);animation:fadeUp 0.6s cubic-bezier(0.16,1,0.3,1) forwards}
-  .logo-wrap{animation-delay:0.2s}
-  .greeting{animation-delay:0.35s}
-  .headline{animation-delay:0.45s}
-  .subtitle{animation-delay:0.55s}
-  .badges{animation-delay:0.65s}
-  .glass-card{animation-delay:0.72s}
-  .btn-enter{animation-delay:0.82s}
-  .footer-note{animation-delay:0.9s}
-  @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
-
-  /* HP KECIL / LAYAR PENDEK - CHROME ANDROID */
-  @media (max-height: 650px){
-    .subtitle{display:none}
-    .badges{margin-bottom:12px}
-    .badges .badge:nth-child(n+5){display:none}
-    .headline{font-size:30px;margin-bottom:10px}
-    .glass-card{padding:12px 16px;margin-bottom:16px}
-    .footer-note{margin-top:12px}
-  }
-  @media (max-height: 550px){
-    .badges{display:none}
-    .greeting{margin-bottom:6px}
-    .logo-wrap{margin-bottom:10px}
-    .glass-card{margin-bottom:12px}
-  }
-  @media (max-width: 380px){
-    .wrap{padding-left:14px;padding-right:14px}
-    .card-row{gap:6px}
-    .card-stat-label{font-size:9px}
-  }
+/* entrance */
+.wrap>*{opacity:0;transform:translateY(20px);animation:up 0.55s cubic-bezier(0.16,1,0.3,1) forwards}
+.logo{animation-delay:.15s}.eyebrow{animation-delay:.28s}h1{animation-delay:.38s}.sub{animation-delay:.47s}.genres{animation-delay:.56s}.card{animation-delay:.63s}.btn{animation-delay:.72s}.note{animation-delay:.8s}
+@keyframes up{to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
-<div class="bg-layer"></div>
-<div class="bg-grid"></div>
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
+<div class="bg"></div><div class="grid"></div>
+<div class="orb o1"></div><div class="orb o2"></div>
 <div class="topbar"></div>
 
 <div class="wrap">
-  <div class="logo-wrap">
-    <div class="logo-mark">
-      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-    </div>
-    <div class="logo-text">ALYZ <span>PLAY</span></div>
+  <div class="logo">
+    <div class="lmark"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+    <div class="ltxt">ALYZ <span>PLAY</span></div>
   </div>
 
-  <div class="greeting">Selamat Datang</div>
+  <div class="eyebrow">Selamat Datang</div>
 
-  <h1 class="headline">Nonton Anime<br><span class="accent">Favoritmu</span> Disini</h1>
+  <h1>Nonton Anime Seru<br><em>Tanpa Batas</em></h1>
 
-  <p class="subtitle">
-    Streaming anime petualangan, komedi seru, dan school life
-    langsung di browser tanpa redirect — pengalaman nonton yang bersih dan cepat.
-  </p>
+  <p class="sub">Streaming anime petualangan, komedi, dan school life langsung di dalam ALYZ PLAY — tanpa iklan, tanpa redirect, gratis selamanya.</p>
 
-  <div class="badges">
-    <span class="badge hot">Petualangan</span>
-    <span class="badge hot">Seru & Action</span>
-    <span class="badge">Comedy</span>
-    <span class="badge">School Life</span>
-    <span class="badge">Fantasy</span>
-    <span class="badge">Free</span>
+  <div class="genres">
+    <span class="g r">Petualangan</span>
+    <span class="g r">Action Seru</span>
+    <span class="g">Comedy</span>
+    <span class="g">School Life</span>
+    <span class="g">Fantasy</span>
+    <span class="g">Gratis</span>
   </div>
 
-  <div class="glass-card">
-    <div class="card-row">
-      <div class="card-stat">
-        <div class="card-stat-num">17<span>+</span></div>
-        <div class="card-stat-label">Episode Tersedia</div>
-      </div>
-      <div class="divider"></div>
-      <div class="card-stat">
-        <div class="card-stat-num"><span>HD</span></div>
-        <div class="card-stat-label">Kualitas Video</div>
-      </div>
-      <div class="divider"></div>
-      <div class="card-stat">
-        <div class="card-stat-num">0<span>Rp</span></div>
-        <div class="card-stat-label">Gratis Selamanya</div>
-      </div>
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><div class="sn">17<b>+</b></div><div class="sl">Episode</div></div>
+      <div class="div"></div>
+      <div class="stat"><div class="sn"><b>HD</b></div><div class="sl">Kualitas</div></div>
+      <div class="div"></div>
+      <div class="stat"><div class="sn">0<b>Rp</b></div><div class="sl">Gratis</div></div>
     </div>
   </div>
 
-  <button class="btn-enter" onclick="goHome()">
+  <button class="btn" onclick="enter()">
     <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
     Mulai Nonton
   </button>
 
-  <div class="footer-note">ALYZ PLAY — Anime For You Alyz Dev is Real</div>
+  <div class="note">ALYZ PLAY — Platform Streaming Anime</div>
 </div>
 
 <script>
-function goHome(){
-  document.body.style.opacity='0';
-  document.body.style.transition='opacity 0.4s ease';
-  setTimeout(()=>{ window.location.href='index.html'; },400);
+function enter(){
+  document.body.style.cssText='opacity:0;transition:opacity 0.4s ease';
+  setTimeout(()=>location.href='index.html',380);
 }
-// Fix Chrome mobile address bar biar bener2 pas
-function fixH(){
-  let vh = window.innerHeight * 0.01;
-  document.documentElement.style.setProperty('--vh', vh + 'px');
-}
-window.addEventListener('resize', fixH);
-window.addEventListener('orientationchange', ()=> setTimeout(fixH, 200));
-fixH();
 </script>
 </body>
 </html>
