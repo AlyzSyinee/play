@@ -1,156 +1,156 @@
 const videos = [
   {
     id: 1,
-    title: "Sword Art Online – Season 1 Episode 1",
+    title: "ANIME 1",
     genre: "Petualangan",
-    duration: "23:47",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/6ohYYtxfDCg/maxresdefault.jpg",
-    url: "https://www.w3schools.com/html/mov_bbb.mp4",
-    description: "Kirito memasuki dunia virtual VRMMORPG Sword Art Online dan menyadari tidak ada jalan keluar."
+    url: "https://www.hentaicity.com/flv/0330/31266/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 2,
-    title: "Attack on Titan – Season 1 Episode 1",
+    title: "ANIME 2",
     genre: "Petualangan",
-    duration: "24:11",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/MGRm4IzK1dQ/maxresdefault.jpg",
-    url: "https://www.w3schools.com/html/movie.mp4",
-    description: "Eren menyaksikan kehancuran kota dan bersumpah membasmi semua titan."
+    url: "https://www.hentaicity.com/flv/0740/30820/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 3,
-    title: "Naruto – Episode 1",
+    title: "ANIME 3",
     genre: "Petualangan",
-    duration: "22:35",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/QczGoCmX-pI/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    description: "Naruto Uzumaki, ninja muda penuh semangat yang bermimpi menjadi Hokage."
+    url: "https://www.hentaicity.com/flv/0312/30429/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 4,
-    title: "My Hero Academia – Episode 1",
+    title: "ANIME 4",
     genre: "Petualangan",
-    duration: "23:55",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/ct5ahNjqx6g/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-    description: "Izuku Midoriya hidup di dunia di mana semua orang memiliki kekuatan super, kecuali dirinya."
+    url: "https://www.hentaicity.com/flv/0397/30430/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 5,
-    title: "Demon Slayer – Episode 1",
+    title: "ANIME 5",
     genre: "Petualangan",
-    duration: "23:28",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/VQGCKyvzIM4/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
-    description: "Tanjiro Kamado memulai perjalanan sebagai pemburu iblis untuk menyelamatkan adiknya."
+    url: "https://www.hentaicity.com/flv/0692/29790/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 6,
-    title: "One Piece – Episode 1",
+    title: "ANIME 6",
     genre: "Petualangan",
-    duration: "24:01",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/S8_YwFLn8I0/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
-    description: "Monkey D. Luffy memulai petualangannya untuk menjadi Raja Bajak Laut."
+    url: "https://www.hentaicity.com/flv/0912/28741/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 7,
-    title: "Jujutsu Kaisen – Episode 1",
+    title: "ANIME 7",
     genre: "Petualangan",
-    duration: "23:40",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/4A_X-Dvl0ws/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
-    description: "Yuji Itadori secara tak sengaja menelan jari Sukuna dan menjadi wadah kutukan terkuat."
+    url: "https://www.hentaicity.com/flv/0451/29313/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 8,
-    title: "Haikyuu!! – Episode 1",
+    title: "ANIME 8",
     genre: "School",
-    duration: "24:15",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/MRcPDTZzrGg/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
-    description: "Shoyo Hinata berjuang keras untuk masuk tim voli SMA meski bertubuh pendek."
+    url: "https://www.hentaicity.com/flv/0712/36362/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 9,
-    title: "Komi Can't Communicate – Episode 1",
+    title: "ANIME 9",
     genre: "School / Comedy",
-    duration: "23:20",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/G2rQkkFT5y4/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
-    description: "Komi Shouko ingin punya 100 teman tapi tidak bisa bicara — komedi sekolah yang manis."
+    url: "https://www.hentaicity.com/flv/0137/36864/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 10,
-    title: "Spy x Family – Episode 1",
+    title: "ANIME 10",
     genre: "Comedy / Petualangan",
-    duration: "24:00",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/yoAFXNRwDiw/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
-    description: "Agen rahasia membentuk keluarga palsu — tapi semuanya punya rahasia tersendiri."
+    url: "https://www.hentaicity.com/flv/0503/37108/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 11,
-    title: "Classroom of the Elite – Episode 1",
+    title: "ANIME 11",
     genre: "School",
-    duration: "23:50",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/5sauCiITDFg/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4",
-    description: "Sekolah bergengsi dengan sistem tersembunyi yang kejam. Kiyotaka punya rahasia besar."
+    url: "https://www.hentaicity.com/flv/0161/37532/mobile.mp4",
+    description: "hentai Play Video Anime Semua"
   },
   {
     id: 12,
-    title: "Dr. Stone – Episode 1",
+    title: "ANIME 12",
     genre: "Petualangan",
-    duration: "24:02",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/eJj0Vfap1Hk/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
-    description: "Senku menggunakan sains untuk membangun kembali peradaban setelah dunia membatu."
+    url: "https://www.hentaicity.com/flv/0506/37257/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   },
   {
     id: 13,
-    title: "No Game No Life – Episode 1",
+    title: "ANIME 13",
     genre: "Petualangan / Comedy",
-    duration: "23:30",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/t9TGaOdFd2c/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/VolkswagenGTIReview.mp4",
-    description: "Dua kakak-adik jenius diundang ke dunia di mana segalanya ditentukan lewat permainan."
+    url: "https://www.hentaicity.com/flv/0393/37102/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   },
   {
     id: 14,
-    title: "Tokyo Revengers – Episode 1",
+    title: "ANIME 14",
     genre: "Petualangan",
-    duration: "23:45",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/1Hf-ZlZsMnk/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WeAreGoingOnBullrun.mp4",
-    description: "Takemichi kembali ke masa lalu untuk menyelamatkan cinta pertamanya dari geng berbahaya."
+    url: "https://www.hentaicity.com/flv/0865/36853/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   },
   {
     id: 15,
-    title: "The Rising of the Shield Hero – Episode 1",
+    title: "ANIME 15",
     genre: "Petualangan",
-    duration: "47:08",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/7CcmUBRKaJE/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/WhatCarCanYouGetForAGrand.mp4",
-    description: "Naofumi dipanggil ke dunia fantasi sebagai Pahlawan Perisai dan langsung dikhianati."
+    url: "https://www.hentaicity.com/flv/0365/36607/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   },
   {
     id: 16,
-    title: "Overlord – Episode 1",
+    title: "ANIME 16",
     genre: "Petualangan",
-    duration: "23:40",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/sO3-OPFHhIU/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
-    description: "Pemain terakhir sebuah game online terjebak dalam dunia game sebagai karakter terkuat."
+    url: "https://www.hentaicity.com/flv/0812/36572/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   },
   {
     id: 17,
-    title: "Fullmetal Alchemist: Brotherhood – Episode 1",
+    title: "ANIME 17",
     genre: "Petualangan",
-    duration: "24:20",
+    duration: "00:00",
     thumbnail: "https://img.youtube.com/vi/--IcmZkvL0Q/maxresdefault.jpg",
-    url: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
-    description: "Edward dan Alphonse Elric mengorbankan segalanya demi mengembalikan tubuh mereka."
+    url: "https://www.hentaicity.com/flv/0333/36345/mobile.mp4",
+    description: "Alyz Play Video Anime Semua"
   }
 ];
 
