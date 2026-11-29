@@ -3,177 +3,256 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09090c">
 <title>ALYZ VIDEO</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
-  --r:#E8001C;
-  --bg:#090909;
-  --s1:#111;
-  --s2:#181818;
-  --bd:rgba(255,255,255,.08);
-  --t:#f0f0f0;
-  --td:#999;
-  --rad:14px;
-  --nav:58px;
+:root {
+  --red:#ed1736;
+  --red2:#ff405a;
+  --bg:#09090c;
+  --text:#f7f7fa;
+  --muted:#999aa5;
+  --glass:rgba(255,255,255,.055);
+  --glass2:rgba(255,255,255,.085);
+  --border:rgba(255,255,255,.11);
+  --blur:blur(24px) saturate(170%);
+  --radius:19px;
+  --nav:66px;
 }
-html{scroll-behavior:smooth;background:var(--bg)}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',Arial,sans-serif;
-  color:var(--t);
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html {
+  scroll-behavior:smooth;
   background:var(--bg);
+}
+
+body {
+  font-family:"SF Pro Display","SF Pro Text",
+    -apple-system,BlinkMacSystemFont,
+    "Helvetica Neue",Arial,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 50% -10%,rgba(237,23,54,.17),transparent 50%),
+    radial-gradient(ellipse at 100% 65%,rgba(90,70,140,.07),transparent 40%),
+    var(--bg);
   min-height:100vh;
 }
-button{font-family:inherit}
 
-/* WELCOME PAGE */
-#welcome{
+button {font:inherit;cursor:pointer}
+button:active {transform:scale(.96)}
+
+/* WELCOME */
+
+#welcome {
   position:fixed;
   inset:0;
   z-index:99999;
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:25px;
-  text-align:center;
+  padding:22px;
   background:
-    radial-gradient(ellipse at 50% 35%,rgba(232,0,28,.18),transparent 60%),
-    #090909;
+    radial-gradient(circle at 50% 35%,rgba(237,23,54,.2),transparent 45%),
+    #09090c;
 }
-.welcome-content{
+
+.welcome-content {
   width:100%;
-  max-width:380px;
-  animation:welcomeIn .7s ease;
+  max-width:390px;
+  text-align:center;
+  padding:36px 26px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:rgba(255,255,255,.045);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  box-shadow:0 25px 80px rgba(0,0,0,.45);
+  animation:appear .7s ease;
 }
-@keyframes welcomeIn{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(22px)}
+  to {opacity:1;transform:translateY(0)}
 }
-.welcome-logo{
+
+.welcome-logo {
   width:78px;
   height:78px;
-  margin:0 auto 22px;
-  border-radius:23px;
-  background:linear-gradient(135deg,#E8001C,#ff354d);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-shadow:0 0 35px rgba(232,0,28,.4);
+  margin:0 auto 23px;
+  border-radius:24px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#ff405a,#b90020);
+  box-shadow:0 10px 35px rgba(237,23,54,.35);
 }
-.welcome-logo svg{width:36px;height:36px;fill:white}
-.welcome-title{
-  font-size:38px;
+
+.welcome-logo svg {width:33px;fill:white}
+
+.welcome-title {
+  font-size:37px;
   font-weight:900;
-  letter-spacing:-1.5px;
-  margin-bottom:14px;
+  letter-spacing:-1.8px;
+  margin-bottom:12px;
 }
-.welcome-title span{color:var(--r)}
-.welcome-desc{
-  font-size:14px;
+
+.welcome-title span {
+  color:var(--red2);
+}
+
+.welcome-desc {
+  color:var(--muted);
+  font-size:13px;
   line-height:1.8;
-  color:var(--td);
-  margin-bottom:30px;
+  margin-bottom:25px;
 }
-.welcome-btn{
+
+.welcome-btn {
   display:block;
   width:100%;
   padding:15px;
-  margin-top:12px;
-  border:0;
-  border-radius:12px;
-  font-size:14px;
+  margin-top:11px;
+  border-radius:13px;
+  border:1px solid transparent;
   font-weight:800;
-  cursor:pointer;
-  transition:.2s;
+  font-size:13px;
+  transition:.25s;
 }
-.welcome-btn:active{transform:scale(.96)}
-.enter-btn{
+
+.enter-btn {
+  background:linear-gradient(135deg,#f62947,#b90020);
   color:white;
-  background:linear-gradient(135deg,#E8001C,#bd0018);
-  box-shadow:0 5px 22px rgba(232,0,28,.25);
+  box-shadow:0 8px 25px rgba(237,23,54,.22);
 }
-.refresh-btn{
+
+.refresh-btn {
+  background:rgba(255,255,255,.055);
   color:#aaa;
-  background:#181818;
-  border:1px solid var(--bd);
+  border-color:var(--border);
 }
 
 /* NAVIGATION */
-.nav{
+
+.nav {
   position:fixed;
-  top:0;left:0;right:0;
+  top:10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:calc(100% - 32px);
+  max-width:1200px;
   height:var(--nav);
-  z-index:1000;
+  padding:0 19px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 20px;
-  background:rgba(9,9,9,.93);
-  backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--bd);
+  z-index:1000;
+  border:1px solid var(--border);
+  border-radius:19px;
+  background:rgba(17,18,23,.78);
+  backdrop-filter:var(--blur);
+  -webkit-backdrop-filter:var(--blur);
+  box-shadow:0 10px 35px rgba(0,0,0,.3);
 }
-.nlogo{display:flex;align-items:center;gap:9px}
-.nmark{
-  width:32px;height:32px;
-  border-radius:9px;
-  background:linear-gradient(135deg,var(--r),#ff2a44);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 0 14px rgba(232,0,28,.3);
-}
-.nmark svg{width:16px;fill:white}
-.ntxt{font-size:16px;font-weight:800}
-.ntxt span{color:var(--r)}
-.nright{display:flex;gap:7px}
-.nbtn{
-  padding:7px 13px;
-  border-radius:999px;
-  border:1px solid var(--bd);
-  background:#181818;
-  color:#aaa;
-  font-size:12px;
-  font-weight:600;
+
+.nlogo {
+  display:flex;
+  align-items:center;
+  gap:10px;
   cursor:pointer;
 }
-.nbtn.on{background:var(--r);color:white;border-color:var(--r)}
 
-/* LAYOUT */
-.main{padding-top:var(--nav)}
-.psec,.lsec{
-  max-width:1100px;
-  margin:auto;
-  padding-left:18px;
-  padding-right:18px;
-}
-.psec{padding-top:22px}
-.pgrid{
+.nmark {
+  width:34px;
+  height:34px;
+  border-radius:11px;
   display:grid;
-  grid-template-columns:1fr 300px;
-  gap:18px;
+  place-items:center;
+  background:linear-gradient(145deg,#ff405a,#b90020);
+  box-shadow:0 0 20px rgba(237,23,54,.3);
+}
+
+.nmark svg {width:16px;fill:white}
+
+.ntxt {
+  font-size:16px;
+  font-weight:850;
+  letter-spacing:-.5px;
+}
+
+.ntxt span {color:var(--red2)}
+
+.nright {display:flex;gap:8px}
+
+.nbtn {
+  padding:9px 15px;
+  border-radius:11px;
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.045);
+  color:#aaa;
+  font-size:11px;
+  font-weight:700;
+  transition:.25s;
+}
+
+.nbtn.on {
+  background:linear-gradient(135deg,#f62947,#bd001e);
+  color:white;
+  border-color:transparent;
+  box-shadow:0 5px 18px rgba(237,23,54,.2);
+}
+
+/* MAIN */
+
+.main {padding-top:calc(var(--nav) + 35px)}
+
+.psec,.lsec {
+  max-width:1200px;
+  margin:auto;
+  padding-left:19px;
+  padding-right:19px;
+}
+
+.psec {padding-top:20px}
+
+.pgrid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 310px;
+  gap:20px;
   align-items:start;
 }
 
-/* VIDEO PLAYER */
-.pvid{
+/* PLAYER */
+
+.pvid {
   position:relative;
   overflow:hidden;
   background:#000;
-  border-radius:var(--rad);
+  border-radius:21px;
   aspect-ratio:16/9;
-  box-shadow:0 0 0 1px var(--bd);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 25px 70px rgba(0,0,0,.45);
   cursor:pointer;
 }
-video{
+
+video {
   width:100%;
   height:100%;
   display:block;
   outline:none;
   pointer-events:none;
+  object-fit:contain;
 }
-video::-webkit-media-controls{display:none!important}
-.pph{
+
+video::-webkit-media-controls {display:none!important}
+
+.pph {
   position:absolute;
   inset:0;
   z-index:2;
@@ -181,21 +260,34 @@ video::-webkit-media-controls{display:none!important}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:14px;
-  background:linear-gradient(135deg,#111,#0d0d0d);
+  gap:15px;
+  background:
+    radial-gradient(circle,rgba(237,23,54,.12),transparent 50%),
+    #101116;
 }
-.pph.off{display:none}
-.phico{
-  width:58px;height:58px;
-  border-radius:50%;
-  background:#222;
-  border:1px solid var(--bd);
-  display:flex;align-items:center;justify-content:center;
-}
-.phico svg{width:25px;fill:var(--r)}
-.phtxt{font-size:14px;color:var(--td);text-align:center}
 
-.cpwrap{
+.pph.off {display:none}
+
+.phico {
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.07);
+  border:1px solid var(--border);
+  backdrop-filter:blur(15px);
+}
+
+.phico svg {width:26px;fill:var(--red2)}
+
+.phtxt {
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+.cpwrap {
   position:absolute;
   inset:0;
   z-index:3;
@@ -206,31 +298,43 @@ video::-webkit-media-controls{display:none!important}
   opacity:0;
   transition:.2s;
 }
-.cpwrap.show{opacity:1}
-.cpbtn{
-  width:70px;height:70px;
-  border-radius:50%;
-  background:rgba(0,0,0,.6);
-  border:2px solid rgba(255,255,255,.2);
-  display:flex;align-items:center;justify-content:center;
-}
-.cpbtn svg{width:27px;fill:white}
 
-/* PLAYER CONTROLS */
-.cbar{
+.cpwrap.show {opacity:1}
+
+.cpbtn {
+  width:68px;
+  height:68px;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(12px);
+}
+
+.cpbtn svg {width:26px;fill:white}
+
+/* CONTROLS */
+
+.cbar {
   position:absolute;
-  bottom:0;left:0;right:0;
+  bottom:0;
+  left:0;
+  right:0;
   z-index:4;
-  padding:12px;
+  padding:14px;
   display:flex;
   flex-direction:column;
-  gap:8px;
-  background:linear-gradient(to top,rgba(0,0,0,.9),transparent);
+  gap:9px;
+  background:linear-gradient(to top,rgba(0,0,0,.94),transparent);
   opacity:0;
-  transition:.2s;
+  transition:.25s;
 }
-.pvid:hover .cbar,.pvid.show-ctrl .cbar{opacity:1}
-.prog{
+
+.pvid:hover .cbar,
+.pvid.show-ctrl .cbar {opacity:1}
+
+.prog {
   width:100%;
   height:5px;
   background:rgba(255,255,255,.2);
@@ -238,194 +342,371 @@ video::-webkit-media-controls{display:none!important}
   cursor:pointer;
   position:relative;
 }
-.pbuf,.pfill{
+
+.pbuf,.pfill {
   position:absolute;
-  left:0;top:0;height:100%;
+  left:0;
+  top:0;
+  height:100%;
   border-radius:5px;
 }
-.pbuf{background:rgba(255,255,255,.3);width:0}
-.pfill{background:var(--r);width:0}
-.crow{display:flex;align-items:center;gap:7px}
-.cb{
-  width:30px;height:30px;
-  border:0;background:transparent;
+
+.pbuf {background:rgba(255,255,255,.3);width:0}
+.pfill {
+  background:linear-gradient(90deg,#d90027,#ff405a);
+  width:0;
+  box-shadow:0 0 10px rgba(237,23,54,.4);
+}
+
+.crow {display:flex;align-items:center;gap:7px}
+
+.cb {
+  width:31px;
+  height:31px;
+  border:0;
+  background:transparent;
   color:white;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   border-radius:50%;
   flex-shrink:0;
+  transition:.2s;
 }
-.cb:active{background:#333}
-.cb svg{width:18px;height:18px;fill:white}
-.ttime{font-size:11px;color:#ddd;white-space:nowrap}
-.vwrap{display:flex;align-items:center;gap:4px}
-.vslide{width:55px;accent-color:white}
-.cright{margin-left:auto;display:flex}
 
-.vmeta{padding:14px 0;display:none}
-.vtitle{font-size:19px;font-weight:800;margin-bottom:8px}
-.vtags{display:flex;gap:7px;margin-bottom:11px;flex-wrap:wrap}
-.vtag{
-  padding:4px 9px;
-  border-radius:5px;
+.cb:hover {background:rgba(255,255,255,.13)}
+.cb svg {width:18px;height:18px;fill:white}
+
+.ttime {
   font-size:11px;
-  background:rgba(232,0,28,.12);
-  color:#ff7777;
+  color:#ddd;
+  white-space:nowrap;
 }
-.vdesc{font-size:13px;color:var(--td);line-height:1.7;margin-bottom:15px}
+
+.vwrap {display:flex;align-items:center;gap:4px}
+.vslide {width:55px;accent-color:white}
+.cright {margin-left:auto;display:flex}
+
+/* VIDEO INFO */
+
+.vmeta {padding:19px 2px;display:none}
+
+.vtitle {
+  font-size:22px;
+  font-weight:850;
+  letter-spacing:-.7px;
+  margin-bottom:12px;
+}
+
+.vtags {
+  display:flex;
+  gap:7px;
+  margin-bottom:13px;
+  flex-wrap:wrap;
+}
+
+.vtag {
+  padding:6px 10px;
+  border-radius:7px;
+  font-size:11px;
+  background:rgba(237,23,54,.11);
+  color:#ff8192;
+  border:1px solid rgba(237,23,54,.14);
+}
+
+.vdesc {
+  font-size:13px;
+  color:#a1a2ac;
+  line-height:1.8;
+  margin-bottom:18px;
+}
 
 /* DOWNLOAD */
-.dlbtn{
+
+.dlbtn {
   display:inline-flex;
   align-items:center;
-  gap:8px;
-  padding:12px 22px;
+  gap:9px;
+  padding:13px 21px;
   border:0;
-  border-radius:999px;
-  background:linear-gradient(135deg,var(--r),#bd0018);
+  border-radius:13px;
+  background:linear-gradient(135deg,#f62947,#bd001e);
   color:white;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
+  font-size:13px;
+  font-weight:750;
+  box-shadow:0 7px 24px rgba(237,23,54,.2);
+  transition:.2s;
 }
-.dlbtn svg{width:17px;fill:white}
-.dlbtn:disabled{opacity:.5}
-.dlbox{
+
+.dlbtn:hover {filter:brightness(1.15);transform:translateY(-2px)}
+.dlbtn svg {width:17px;fill:white}
+.dlbtn:disabled {opacity:.5}
+
+.dlbox {
   display:none;
-  margin-top:12px;
-  padding:12px;
-  border:1px solid var(--bd);
-  border-radius:10px;
-  background:#181818;
-  gap:7px;
+  margin-top:13px;
+  padding:13px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--glass);
+  gap:9px;
   flex-direction:column;
 }
-.dlbox.show{display:flex}
-.dllbl{font-size:12px;color:#aaa}
-.dltrack{height:4px;background:#333;border-radius:4px;overflow:hidden}
-.dlfill{height:100%;width:0;background:var(--r)}
+
+.dlbox.show {display:flex}
+.dllbl {font-size:12px;color:#aaa}
+.dltrack {height:4px;background:#333;border-radius:4px;overflow:hidden}
+.dlfill {height:100%;width:0;background:var(--red2)}
 
 /* SIDEBAR */
-.sidetitle{
-  font-size:12px;
-  font-weight:700;
+
+.sidetitle {
+  font-size:11px;
+  font-weight:800;
   color:#aaa;
-  margin-bottom:11px;
+  margin-bottom:13px;
+  letter-spacing:1.2px;
   text-transform:uppercase;
 }
-.reclist{
+
+.reclist {
   display:flex;
   flex-direction:column;
-  gap:9px;
-  max-height:calc(100vh - 150px);
+  gap:10px;
+  max-height:calc(100vh - 170px);
   overflow-y:auto;
 }
-.rcard{
+
+.rcard {
   display:flex;
-  gap:9px;
-  padding:9px;
-  border-radius:10px;
-  background:#151515;
+  gap:10px;
+  padding:10px;
+  border-radius:13px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.07);
   cursor:pointer;
-  border:1px solid transparent;
+  backdrop-filter:blur(15px);
+  transition:.25s;
 }
-.rcard.act{border-color:rgba(232,0,28,.5)}
-.rthumb{
-  width:102px;height:57px;
+
+.rcard:hover {
+  background:rgba(255,255,255,.085);
+  border-color:var(--border);
+  transform:translateY(-2px);
+}
+
+.rcard.act {
+  border-color:rgba(237,23,54,.55);
+  background:rgba(237,23,54,.07);
+}
+
+.rthumb {
+  width:102px;
+  height:57px;
   flex-shrink:0;
-  border-radius:7px;
+  border-radius:8px;
   overflow:hidden;
   background:#222;
 }
-.rthumb img{width:100%;height:100%;object-fit:cover}
-.rinfo{min-width:0;flex:1}
-.rt{font-size:12px;font-weight:600;line-height:1.4}
-.rg,.rd{font-size:11px;color:#777;margin-top:4px}
 
-/* VIDEO GRID */
-.lsec{padding-top:26px;padding-bottom:60px}
-.lhdr{
+.rthumb img {width:100%;height:100%;object-fit:cover}
+.rinfo {min-width:0;flex:1}
+.rt {font-size:12px;font-weight:700;line-height:1.4}
+.rg,.rd {font-size:10px;color:#888;margin-top:5px}
+
+/* ALL EPISODES */
+
+.lsec {padding-top:38px;padding-bottom:65px}
+
+.lhdr {
   display:flex;
   justify-content:space-between;
   align-items:center;
-  margin-bottom:15px;
+  margin-bottom:20px;
 }
-.ltitle{font-size:17px;font-weight:800}
-.lpill{font-size:12px;color:#777}
-.vgrid{
+
+.ltitle {
+  font-size:21px;
+  font-weight:850;
+  letter-spacing:-.6px;
+}
+
+.lpill {
+  font-size:11px;
+  color:#aaa;
+  padding:7px 12px;
+  border:1px solid var(--border);
+  background:var(--glass);
+  border-radius:30px;
+}
+
+.vgrid {
   display:grid;
   grid-template-columns:repeat(auto-fill,minmax(205px,1fr));
-  gap:13px;
+  gap:15px;
 }
-.vc{
+
+.vc {
   overflow:hidden;
-  border-radius:13px;
-  background:#181818;
-  border:1px solid var(--bd);
+  border-radius:15px;
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);
   cursor:pointer;
+  transition:.25s;
 }
-.vc.on{border-color:rgba(232,0,28,.6)}
-.vt{position:relative;aspect-ratio:16/9;background:#222}
-.vt img{width:100%;height:100%;object-fit:cover}
-.vdur{
+
+.vc:hover {
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.075);
+  border-color:rgba(255,255,255,.2);
+}
+
+.vc.on {
+  border-color:rgba(237,23,54,.65);
+  box-shadow:0 0 25px rgba(237,23,54,.08);
+}
+
+.vt {
+  position:relative;
+  aspect-ratio:16/9;
+  background:#17181e;
+  overflow:hidden;
+}
+
+.vt img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:.4s;
+}
+
+.vc:hover .vt img {transform:scale(1.05)}
+
+.vdur {
   position:absolute;
-  bottom:7px;right:7px;
-  padding:3px 6px;
-  border-radius:4px;
-  background:#000c;
-  font-size:11px;
+  bottom:7px;
+  right:7px;
+  padding:4px 7px;
+  border-radius:5px;
+  background:rgba(0,0,0,.75);
+  border:1px solid rgba(255,255,255,.1);
+  font-size:10px;
 }
-.vbody{padding:11px}
-.vtit{font-size:13px;font-weight:600;line-height:1.4}
-.vgen{font-size:11px;color:#777;margin-top:5px}
-.vbadge{
+
+.vbody {padding:12px}
+.vtit {font-size:13px;font-weight:700;line-height:1.5}
+.vgen {font-size:11px;color:#888;margin-top:5px}
+
+.vbadge {
   display:inline-block;
-  margin-top:7px;
-  padding:3px 7px;
-  border-radius:4px;
-  background:rgba(232,0,28,.12);
-  color:#ff7777;
+  margin-top:8px;
+  padding:4px 8px;
+  border-radius:5px;
+  background:rgba(237,23,54,.1);
+  color:#ff8192;
   font-size:10px;
 }
 
 /* TOAST */
-.toast{
+
+.toast {
   position:fixed;
-  bottom:22px;
+  bottom:25px;
   left:50%;
   transform:translate(-50%,80px);
   opacity:0;
-  padding:11px 20px;
-  border-radius:999px;
-  background:#222;
-  border:1px solid var(--bd);
+  padding:12px 20px;
+  border-radius:13px;
+  background:rgba(30,31,37,.9);
+  border:1px solid var(--border);
+  backdrop-filter:blur(20px);
   color:white;
-  font-size:13px;
+  font-size:12px;
   z-index:999999;
   transition:.3s;
   white-space:nowrap;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
 }
-.toast.on{opacity:1;transform:translate(-50%,0)}
 
-@media(max-width:860px){
-  .pgrid{grid-template-columns:1fr}
-  .side{display:none}
-  .vgrid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.toast.on {opacity:1;transform:translate(-50%,0)}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {width:5px}
+::-webkit-scrollbar-track {background:transparent}
+::-webkit-scrollbar-thumb {
+  background:rgba(255,255,255,.17);
+  border-radius:20px;
 }
-@media(max-width:560px){
-  .psec{padding:13px 12px 0}
-  .lsec{padding:20px 12px 60px}
-  .vgrid{grid-template-columns:1fr 1fr;gap:9px}
-  .nav{padding:0 12px}
-  .nbtn{padding:7px 9px;font-size:11px}
-  .vslide{width:40px}
+
+/* RESPONSIVE */
+
+@media(max-width:860px) {
+  .pgrid {grid-template-columns:1fr}
+  .side {display:none}
+  .vgrid {grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+}
+
+@media(max-width:560px) {
+  :root {--nav:61px}
+
+  .nav {
+    top:8px;
+    width:calc(100% - 20px);
+    padding:0 11px;
+    border-radius:16px;
+  }
+
+  .nmark {width:30px;height:30px}
+  .ntxt {font-size:14px}
+  .nright {gap:5px}
+
+  .nbtn {
+    padding:8px 9px;
+    font-size:10px;
+  }
+
+  .main {padding-top:85px}
+
+  .psec {padding:13px 12px 0}
+  .lsec {padding:27px 12px 60px}
+
+  .vgrid {
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .vc {border-radius:12px}
+  .vbody {padding:10px}
+  .vtit {font-size:12px}
+  .vtitle {font-size:19px}
+
+  .cbar {padding:9px}
+  .vslide {width:35px}
+  .ttime {font-size:10px}
+  .cb {width:27px;height:27px}
+  .cb svg {width:16px}
+
+  .welcome-content {padding:30px 20px}
+}
+
+@media(hover:none) {
+  .cbar {opacity:1}
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- WELCOME PAGE -->
+<!-- WELCOME -->
 <div id="welcome">
   <div class="welcome-content">
 
@@ -435,20 +716,19 @@ video::-webkit-media-controls{display:none!important}
       </svg>
     </div>
 
-    <h1 class="welcome-title">
-      ALYZ <span>VIDEO</span>
-    </h1>
+    <h1 class="welcome-title">ALYZ <span>VIDEO</span></h1>
 
     <p class="welcome-desc">
-      Harap Confirm umur anda sudah 18+ untuk menonton
+      Selamat datang di ALYZ VIDEO.<br>
+      Platform streaming anime dengan pengalaman premium.
     </p>
 
     <button class="welcome-btn enter-btn" onclick="masukAlyz()">
-      YES I 18+
+      MASUK SEKARANG
     </button>
 
     <button class="welcome-btn refresh-btn" onclick="location.reload()">
-      NO 18+
+      KEMBALI
     </button>
 
   </div>
@@ -456,6 +736,7 @@ video::-webkit-media-controls{display:none!important}
 
 <!-- NAVIGATION -->
 <nav class="nav">
+
   <div class="nlogo" onclick="go('psec')">
     <div class="nmark">
       <svg viewBox="0 0 24 24">
@@ -466,18 +747,25 @@ video::-webkit-media-controls{display:none!important}
   </div>
 
   <div class="nright">
-    <button class="nbtn on" onclick="go('psec')">Tonton</button>
-    <button class="nbtn" onclick="go('lsec')">Semua Anime</button>
+    <button class="nbtn on" id="navWatch" onclick="go('psec')">
+      Tonton
+    </button>
+    <button class="nbtn" id="navAll" onclick="go('lsec')">
+      Semua Anime
+    </button>
   </div>
+
 </nav>
 
 <div class="main">
 
 <!-- PLAYER SECTION -->
 <section class="psec" id="psec">
+
   <div class="pgrid">
 
     <div>
+
       <div class="pvid" id="pvid">
 
         <video id="vid" preload="metadata" playsinline
@@ -485,12 +773,17 @@ video::-webkit-media-controls{display:none!important}
         </video>
 
         <div class="pph" id="pph">
+
           <div class="phico">
             <svg viewBox="0 0 24 24">
               <path d="M8 5v14l11-7z"/>
             </svg>
           </div>
-          <div class="phtxt">Pilih video untuk mulai menonton</div>
+
+          <div class="phtxt">
+            Pilih video untuk mulai menonton
+          </div>
+
         </div>
 
         <div class="cpwrap" id="cpwrap">
@@ -502,12 +795,14 @@ video::-webkit-media-controls{display:none!important}
         </div>
 
         <div class="cbar">
+
           <div class="prog" id="prog">
             <div class="pbuf" id="pbuf"></div>
             <div class="pfill" id="pfill"></div>
           </div>
 
           <div class="crow">
+
             <button class="cb" id="bplay">
               <svg id="pico" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z"/>
@@ -529,13 +824,16 @@ video::-webkit-media-controls{display:none!important}
             <span class="ttime" id="ttime">0:00 / 0:00</span>
 
             <div class="vwrap">
+
               <button class="cb" id="bmute">
                 <svg id="vico" viewBox="0 0 24 24">
                   <path d="M3 9v6h4l5 5V4L7 9H3z"/>
                 </svg>
               </button>
+
               <input class="vslide" id="vslide"
                 type="range" min="0" max="1" step=".02" value="1">
+
             </div>
 
             <div class="cright">
@@ -545,6 +843,7 @@ video::-webkit-media-controls{display:none!important}
                 </svg>
               </button>
             </div>
+
           </div>
         </div>
 
@@ -552,13 +851,14 @@ video::-webkit-media-controls{display:none!important}
 
       <!-- VIDEO INFORMATION -->
       <div class="vmeta" id="vmeta">
+
         <div class="vtitle" id="vtitle"></div>
         <div class="vtags" id="vtags"></div>
         <div class="vdesc" id="vdesc"></div>
 
         <button class="dlbtn" id="dlbtn" onclick="startDl()">
           <svg viewBox="0 0 24 24">
-            <path d="M19 9h-4V3H9v6H5l7 7 7-7zm-8 2V5h2v6h1.17L12 13.17 9.83 11H11zm-6 7h14v2H5v-2z"/>
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM11 11V5h2v6h1.17L12 13.17 9.83 11H11zM5 18h14v2H5z"/>
           </svg>
           Unduh Video
         </button>
@@ -569,7 +869,9 @@ video::-webkit-media-controls{display:none!important}
             <div class="dlfill" id="dlfill"></div>
           </div>
         </div>
+
       </div>
+
     </div>
 
     <!-- SIDEBAR -->
@@ -579,31 +881,35 @@ video::-webkit-media-controls{display:none!important}
     </div>
 
   </div>
+
 </section>
 
 <!-- ALL VIDEOS -->
 <section class="lsec" id="lsec">
+
   <div class="lhdr">
     <div class="ltitle">Semua Episode</div>
     <div class="lpill" id="lpill"></div>
   </div>
+
   <div class="vgrid" id="vgrid"></div>
+
 </section>
 
 </div>
 
 <div class="toast" id="toast"></div>
 
-<!-- DATA VIDEO -->
 <script src="videos.js"></script>
 
 <script>
-// GLOBAL VARIABLES
 let curId=null;
 let curUrl=null;
 let curTitle='';
 let ctrlT=null;
 let isSeeking=false;
+let toastT=null;
+let dlController=null;
 
 const vid=document.getElementById('vid');
 const pvid=document.getElementById('pvid');
@@ -647,17 +953,19 @@ function getRandomVideos(excl,count){
   return shuffle(videos.filter(v=>v.id!==excl)).slice(0,count);
 }
 
-// WELCOME PAGE
+/* WELCOME */
+
 function masukAlyz(){
   document.getElementById('welcome').style.display='none';
   toast('Selamat datang di ALYZ PLAY');
 
-  if(videos && videos.length){
+  if(typeof videos!=='undefined' && videos.length){
     playVideo(shuffle([...videos])[0]);
   }
 }
 
-// INITIALIZE
+/* INITIALIZE */
+
 document.addEventListener('DOMContentLoaded',()=>{
   if(typeof videos==='undefined'||!videos.length){
     document.getElementById('lpill').textContent='Video belum tersedia';
@@ -672,7 +980,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     videos.length+' anime tersedia';
 });
 
-// RENDER VIDEO GRID
+/* RENDER GRID */
+
 function renderGrid(){
   const g=document.getElementById('vgrid');
   g.innerHTML='';
@@ -682,18 +991,39 @@ function renderGrid(){
     c.className='vc';
     c.id='vc-'+v.id;
 
-    c.innerHTML=`
-      <div class="vt">
-        <img src="${v.thumbnail}" loading="lazy"
-          onerror="this.style.display='none'">
-        <span class="vdur">${v.duration}</span>
-      </div>
-      <div class="vbody">
-        <div class="vtit">${v.title}</div>
-        <div class="vgen">${v.genre}</div>
-        <span class="vbadge">Ep ${v.id}</span>
-      </div>
-    `;
+    const thumb=document.createElement('div');
+    thumb.className='vt';
+
+    const img=document.createElement('img');
+    img.src=v.thumbnail;
+    img.loading='lazy';
+    img.alt=v.title||'Video';
+
+    img.onerror=()=>img.style.display='none';
+
+    const duration=document.createElement('span');
+    duration.className='vdur';
+    duration.textContent=v.duration||'';
+
+    thumb.append(img,duration);
+
+    const body=document.createElement('div');
+    body.className='vbody';
+
+    const title=document.createElement('div');
+    title.className='vtit';
+    title.textContent=v.title||'Untitled';
+
+    const genre=document.createElement('div');
+    genre.className='vgen';
+    genre.textContent=v.genre||'Anime';
+
+    const badge=document.createElement('span');
+    badge.className='vbadge';
+    badge.textContent='Ep '+v.id;
+
+    body.append(title,genre,badge);
+    c.append(thumb,body);
 
     c.onclick=()=>{
       playVideo(v);
@@ -704,7 +1034,8 @@ function renderGrid(){
   });
 }
 
-// SIDEBAR
+/* SIDEBAR */
+
 function renderSidebar(excl){
   const l=document.getElementById('reclist');
   l.innerHTML='';
@@ -714,16 +1045,33 @@ function renderSidebar(excl){
     el.className='rcard';
     el.id='rc-'+v.id;
 
-    el.innerHTML=`
-      <div class="rthumb">
-        <img src="${v.thumbnail}" loading="lazy">
-      </div>
-      <div class="rinfo">
-        <div class="rt">${v.title}</div>
-        <div class="rg">${v.genre}</div>
-        <div class="rd">${v.duration}</div>
-      </div>
-    `;
+    const thumb=document.createElement('div');
+    thumb.className='rthumb';
+
+    const img=document.createElement('img');
+    img.src=v.thumbnail;
+    img.loading='lazy';
+    img.alt=v.title||'Video';
+
+    thumb.appendChild(img);
+
+    const info=document.createElement('div');
+    info.className='rinfo';
+
+    const title=document.createElement('div');
+    title.className='rt';
+    title.textContent=v.title||'Untitled';
+
+    const genre=document.createElement('div');
+    genre.className='rg';
+    genre.textContent=v.genre||'Anime';
+
+    const duration=document.createElement('div');
+    duration.className='rd';
+    duration.textContent=v.duration||'';
+
+    info.append(title,genre,duration);
+    el.append(thumb,info);
 
     el.onclick=()=>{
       playVideo(v);
@@ -734,13 +1082,14 @@ function renderSidebar(excl){
   });
 }
 
-// PLAY VIDEO
+/* PLAY VIDEO */
+
 function playVideo(v){
   if(!v||!v.url)return;
 
   curId=v.id;
   curUrl=v.url;
-  curTitle=v.title;
+  curTitle=v.title||'ALYZ VIDEO';
 
   vid.src=v.url;
   vid.load();
@@ -754,13 +1103,17 @@ function playVideo(v){
   const meta=document.getElementById('vmeta');
   meta.style.display='block';
 
-  document.getElementById('vtitle').textContent=v.title;
+  document.getElementById('vtitle').textContent=v.title||'';
   document.getElementById('vdesc').textContent=v.desc||'';
 
-  document.getElementById('vtags').innerHTML=`
-    <span class="vtag">${v.genre||'Anime'}</span>
-    <span class="vtag">${v.duration||''}</span>
-  `;
+  document.getElementById('vtags').innerHTML='';
+
+  [v.genre||'Anime',v.duration||''].filter(Boolean).forEach(t=>{
+    const tag=document.createElement('span');
+    tag.className='vtag';
+    tag.textContent=t;
+    document.getElementById('vtags').appendChild(tag);
+  });
 
   resetDl();
 
@@ -773,13 +1126,15 @@ function playVideo(v){
 
   renderSidebar(v.id);
 
-  document.title=v.title+' — ALYZ PLAY';
-  toast('Memutar: '+v.title);
+  document.title=(v.title||'ALYZ VIDEO')+' — ALYZ PLAY';
+  toast('Memutar: '+curTitle);
 }
 
-// PLAY / PAUSE
+/* PLAY PAUSE */
+
 function togglePlay(){
   if(!curUrl)return;
+
   if(vid.paused){
     vid.play().catch(()=>toast('Video tidak dapat diputar'));
   }else{
@@ -800,18 +1155,20 @@ document.getElementById('bplay').onclick=e=>{
 
 document.getElementById('brw').onclick=e=>{
   e.stopPropagation();
-  vid.currentTime=Math.max(0,vid.currentTime-10);
+  if(vid.duration){
+    vid.currentTime=Math.max(0,vid.currentTime-10);
+  }
 };
 
 document.getElementById('bff').onclick=e=>{
   e.stopPropagation();
-  vid.currentTime=Math.min(
-    vid.duration||0,
-    vid.currentTime+10
-  );
+  if(vid.duration){
+    vid.currentTime=Math.min(vid.duration,vid.currentTime+10);
+  }
 };
 
-// VIDEO EVENTS
+/* VIDEO EVENTS */
+
 vid.addEventListener('play',()=>{
   setPath(pico,PAUSE);
   setPath(cpico,PAUSE);
@@ -830,7 +1187,16 @@ vid.addEventListener('ended',()=>{
   cpwrap.classList.add('show');
 });
 
-// VIDEO TIME
+vid.addEventListener('loadedmetadata',()=>{
+  ttime.textContent='0:00 / '+fmt(vid.duration);
+});
+
+vid.addEventListener('error',()=>{
+  if(curUrl)toast('Video gagal dimuat');
+});
+
+/* TIME */
+
 vid.addEventListener('timeupdate',()=>{
   if(!vid.duration)return;
 
@@ -849,10 +1215,12 @@ vid.addEventListener('progress',()=>{
   }
 });
 
-// SEEK
+/* SEEK */
+
 function seekAt(e){
   const r=document.getElementById('prog').getBoundingClientRect();
-  const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;
+
+  const x=(e.clientX-r.left);
   const p=Math.max(0,Math.min(1,x/r.width));
 
   if(vid.duration){
@@ -860,28 +1228,21 @@ function seekAt(e){
   }
 }
 
-document.getElementById('prog').addEventListener('mousedown',e=>{
+document.getElementById('prog').addEventListener('pointerdown',e=>{
   isSeeking=true;
   seekAt(e);
 });
 
-document.getElementById('prog').addEventListener('touchstart',e=>{
-  isSeeking=true;
-  seekAt(e);
-},{passive:true});
-
-document.addEventListener('mousemove',e=>{
+document.addEventListener('pointermove',e=>{
   if(isSeeking)seekAt(e);
 });
 
-document.addEventListener('touchmove',e=>{
-  if(isSeeking)seekAt(e);
-},{passive:true});
+document.addEventListener('pointerup',()=>{
+  isSeeking=false;
+});
 
-document.addEventListener('mouseup',()=>isSeeking=false);
-document.addEventListener('touchend',()=>isSeeking=false);
+/* VOLUME */
 
-// VOLUME
 const vslide=document.getElementById('vslide');
 
 vslide.addEventListener('input',()=>{
@@ -904,7 +1265,8 @@ document.getElementById('bmute').onclick=e=>{
   setPath(vico,vid.muted?MUTE:VOL);
 };
 
-// FULLSCREEN
+/* FULLSCREEN */
+
 document.getElementById('bfs').onclick=e=>{
   e.stopPropagation();
 
@@ -922,13 +1284,11 @@ document.getElementById('bfs').onclick=e=>{
 };
 
 document.addEventListener('fullscreenchange',()=>{
-  setPath(
-    fsico,
-    document.fullscreenElement?FS_OFF:FS_ON
-  );
+  setPath(fsico,document.fullscreenElement?FS_OFF:FS_ON);
 });
 
-// SHOW CONTROLS
+/* CONTROLS */
+
 function showCtrl(){
   pvid.classList.add('show-ctrl');
   clearTimeout(ctrlT);
@@ -953,8 +1313,9 @@ pvid.addEventListener('mouseleave',()=>{
   },400);
 });
 
-// DOWNLOAD
-function startDl(){
+/* DOWNLOAD */
+
+async function startDl(){
   if(!curUrl)return;
 
   const btn=document.getElementById('dlbtn');
@@ -967,65 +1328,44 @@ function startDl(){
   fill.style.width='0%';
   lbl.textContent='Menyiapkan unduhan...';
 
-  let fake=0;
+  try{
+    const response=await fetch(curUrl);
 
-  const fakeIv=setInterval(()=>{
-    fake+=Math.random()*3+1;
+    if(!response.ok)throw new Error('Fetch failed');
 
-    if(fake>=85){
-      clearInterval(fakeIv);
-      fake=85;
-    }
+    const blob=await response.blob();
 
-    fill.style.width=fake+'%';
-    lbl.textContent='Mengunduh... '+Math.floor(fake)+'%';
-  },120);
+    fill.style.width='100%';
+    lbl.textContent='Unduhan selesai';
 
-  fetch(curUrl)
-    .then(r=>{
-      if(!r.ok)throw new Error('Fetch failed');
-      return r.blob();
-    })
-    .then(blob=>{
-      clearInterval(fakeIv);
+    const burl=URL.createObjectURL(blob);
+    const a=document.createElement('a');
 
-      fill.style.width='100%';
-      lbl.textContent='Unduhan selesai!';
+    a.href=burl;
+    a.download=curTitle+'.mp4';
 
-      const burl=URL.createObjectURL(blob);
-      const a=document.createElement('a');
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
 
-      a.href=burl;
-      a.download=curTitle+'.mp4';
-      document.body.appendChild(a);
-      a.click();
+    setTimeout(()=>URL.revokeObjectURL(burl),5000);
+    setTimeout(resetDl,2500);
 
-      setTimeout(()=>{
-        URL.revokeObjectURL(burl);
-        a.remove();
-      },3000);
+  }catch(err){
+    fill.style.width='100%';
+    lbl.textContent='Unduhan langsung tidak tersedia. Membuka video...';
 
-      setTimeout(resetDl,2800);
-    })
-    .catch(()=>{
-      clearInterval(fakeIv);
+    const a=document.createElement('a');
+    a.href=curUrl;
+    a.target='_blank';
+    a.rel='noopener noreferrer';
 
-      fill.style.width='100%';
-      lbl.textContent=
-        'Server membatasi unduhan langsung. Mencoba membuka file...';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
 
-      const a=document.createElement('a');
-      a.href=curUrl;
-      a.download=curTitle+'.mp4';
-      a.rel='noopener';
-      document.body.appendChild(a);
-      a.click();
-
-      setTimeout(()=>{
-        a.remove();
-        resetDl();
-      },2500);
-    });
+    setTimeout(resetDl,3000);
+  }
 }
 
 function resetDl(){
@@ -1034,23 +1374,37 @@ function resetDl(){
   document.getElementById('dlfill').style.width='0%';
 }
 
-// HELPERS
+/* NAVIGATION */
+
 function go(id){
   document.getElementById(id).scrollIntoView({
     behavior:'smooth'
   });
+
+  document.getElementById('navWatch').classList.toggle(
+    'on',id==='psec'
+  );
+
+  document.getElementById('navAll').classList.toggle(
+    'on',id==='lsec'
+  );
 }
+
+/* TOAST */
 
 function toast(msg){
   const t=document.getElementById('toast');
+
   t.textContent=msg;
   t.classList.add('on');
 
-  setTimeout(()=>{
+  clearTimeout(toastT);
+
+  toastT=setTimeout(()=>{
     t.classList.remove('on');
   },2500);
 }
-
 </script>
+
 </body>
 </html>
