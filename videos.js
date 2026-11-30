@@ -1,3 +1,9 @@
+const WORKER = "https://proxy.alyzsaderz.workers.dev/";
+
+function prox(url) {
+  return WORKER + "?url=" + encodeURIComponent(url);
+}
+
 const videos = [
   {
     id: 1,
