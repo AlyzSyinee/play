@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -48,8 +47,6 @@ body {
 
 button {font:inherit;cursor:pointer}
 button:active {transform:scale(.96)}
-
-/* WELCOME */
 
 #welcome {
   position:fixed;
@@ -138,8 +135,6 @@ button:active {transform:scale(.96)}
   border-color:var(--border);
 }
 
-/* NAVIGATION */
-
 .nav {
   position:fixed;
   top:10px;
@@ -208,8 +203,6 @@ button:active {transform:scale(.96)}
   box-shadow:0 5px 18px rgba(237,23,54,.2);
 }
 
-/* MAIN */
-
 .main {padding-top:calc(var(--nav) + 35px)}
 
 .psec,.lsec {
@@ -227,8 +220,6 @@ button:active {transform:scale(.96)}
   gap:20px;
   align-items:start;
 }
-
-/* PLAYER */
 
 .pvid {
   position:relative;
@@ -314,8 +305,6 @@ video::-webkit-media-controls {display:none!important}
 
 .cpbtn svg {width:26px;fill:white}
 
-/* CONTROLS */
-
 .cbar {
   position:absolute;
   bottom:0;
@@ -387,8 +376,6 @@ video::-webkit-media-controls {display:none!important}
 .vslide {width:55px;accent-color:white}
 .cright {margin-left:auto;display:flex}
 
-/* VIDEO INFO */
-
 .vmeta {padding:19px 2px;display:none}
 
 .vtitle {
@@ -420,8 +407,6 @@ video::-webkit-media-controls {display:none!important}
   line-height:1.8;
   margin-bottom:18px;
 }
-
-/* DOWNLOAD */
 
 .dlbtn {
   display:inline-flex;
@@ -457,8 +442,6 @@ video::-webkit-media-controls {display:none!important}
 .dllbl {font-size:12px;color:#aaa}
 .dltrack {height:4px;background:#333;border-radius:4px;overflow:hidden}
 .dlfill {height:100%;width:0;background:var(--red2)}
-
-/* SIDEBAR */
 
 .sidetitle {
   font-size:11px;
@@ -513,8 +496,6 @@ video::-webkit-media-controls {display:none!important}
 .rinfo {min-width:0;flex:1}
 .rt {font-size:12px;font-weight:700;line-height:1.4}
 .rg,.rd {font-size:10px;color:#888;margin-top:5px}
-
-/* ALL EPISODES */
 
 .lsec {padding-top:38px;padding-bottom:65px}
 
@@ -607,8 +588,6 @@ video::-webkit-media-controls {display:none!important}
   font-size:10px;
 }
 
-/* TOAST */
-
 .toast {
   position:fixed;
   bottom:25px;
@@ -630,16 +609,12 @@ video::-webkit-media-controls {display:none!important}
 
 .toast.on {opacity:1;transform:translate(-50%,0)}
 
-/* SCROLLBAR */
-
 ::-webkit-scrollbar {width:5px}
 ::-webkit-scrollbar-track {background:transparent}
 ::-webkit-scrollbar-thumb {
   background:rgba(255,255,255,.17);
   border-radius:20px;
 }
-
-/* RESPONSIVE */
 
 @media(max-width:860px) {
   .pgrid {grid-template-columns:1fr}
@@ -706,196 +681,83 @@ video::-webkit-media-controls {display:none!important}
 
 <body>
 
-<!-- WELCOME -->
 <div id="welcome">
   <div class="welcome-content">
-
     <div class="welcome-logo">
-      <svg viewBox="0 0 24 24">
-        <path d="M8 5v14l11-7z"/>
-      </svg>
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
     </div>
-
     <h1 class="welcome-title">ALYZ <span>VIDEO</span></h1>
-
-    <p class="welcome-desc">
-      Selamat datang di ALYZ VIDEO.<br>
-      Platform streaming anime dengan pengalaman premium.
-    </p>
-
-    <button class="welcome-btn enter-btn" onclick="masukAlyz()">
-      MASUK SEKARANG
-    </button>
-
-    <button class="welcome-btn refresh-btn" onclick="location.reload()">
-      KEMBALI
-    </button>
-
+    <p class="welcome-desc">Selamat datang di ALYZ VIDEO.<br>Confirm Umur : menyetujui bahwa anda sudah berumur 18+</p>
+    <button class="welcome-btn enter-btn" onclick="masukAlyz()">YESS I 18+</button>
+    <button class="welcome-btn refresh-btn" onclick="location.reload()">KEMBALI</button>
   </div>
 </div>
 
-<!-- NAVIGATION -->
 <nav class="nav">
-
   <div class="nlogo" onclick="go('psec')">
-    <div class="nmark">
-      <svg viewBox="0 0 24 24">
-        <path d="M8 5v14l11-7z"/>
-      </svg>
-    </div>
+    <div class="nmark"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
     <div class="ntxt">ALYZ <span>PLAY</span></div>
   </div>
-
   <div class="nright">
-    <button class="nbtn on" id="navWatch" onclick="go('psec')">
-      Tonton
-    </button>
-    <button class="nbtn" id="navAll" onclick="go('lsec')">
-      Semua Anime
-    </button>
+    <button class="nbtn on" id="navWatch" onclick="go('psec')">Tonton</button>
+    <button class="nbtn" id="navAll" onclick="go('lsec')">Semua Anime</button>
   </div>
-
 </nav>
 
 <div class="main">
-
-<!-- PLAYER SECTION -->
 <section class="psec" id="psec">
-
   <div class="pgrid">
-
     <div>
-
       <div class="pvid" id="pvid">
-
-        <video id="vid" preload="metadata" playsinline
-          webkit-playsinline disablepictureinpicture>
-        </video>
-
+        <video id="vid" preload="metadata" playsinline webkit-playsinline disablepictureinpicture></video>
         <div class="pph" id="pph">
-
-          <div class="phico">
-            <svg viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-          </div>
-
-          <div class="phtxt">
-            Pilih video untuk mulai menonton
-          </div>
-
+          <div class="phico"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="phtxt">Pilih video untuk mulai menonton</div>
         </div>
-
-        <div class="cpwrap" id="cpwrap">
-          <div class="cpbtn">
-            <svg id="cpico" viewBox="0 0 24 24">
-              <path d="M8 5v14l11-7z"/>
-            </svg>
-          </div>
-        </div>
-
+        <div class="cpwrap" id="cpwrap"><div class="cpbtn"><svg id="cpico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
         <div class="cbar">
-
-          <div class="prog" id="prog">
-            <div class="pbuf" id="pbuf"></div>
-            <div class="pfill" id="pfill"></div>
-          </div>
-
+          <div class="prog" id="prog"><div class="pbuf" id="pbuf"></div><div class="pfill" id="pfill"></div></div>
           <div class="crow">
-
-            <button class="cb" id="bplay">
-              <svg id="pico" viewBox="0 0 24 24">
-                <path d="M8 5v14l11-7z"/>
-              </svg>
-            </button>
-
-            <button class="cb" id="brw" title="Mundur 10 detik">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
-              </svg>
-            </button>
-
-            <button class="cb" id="bff" title="Maju 10 detik">
-              <svg viewBox="0 0 24 24">
-                <path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/>
-              </svg>
-            </button>
-
+            <button class="cb" id="bplay"><svg id="pico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="cb" id="brw" title="Mundur 10 detik"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg></button>
+            <button class="cb" id="bff" title="Maju 10 detik"><svg viewBox="0 0 24 24"><path d="M12 5V1l5 5-5 5V7c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6h2c0 4.42-3.58 8-8 8s-8-3.58-8-8 3.58-8 8-8z"/></svg></button>
             <span class="ttime" id="ttime">0:00 / 0:00</span>
-
             <div class="vwrap">
-
-              <button class="cb" id="bmute">
-                <svg id="vico" viewBox="0 0 24 24">
-                  <path d="M3 9v6h4l5 5V4L7 9H3z"/>
-                </svg>
-              </button>
-
-              <input class="vslide" id="vslide"
-                type="range" min="0" max="1" step=".02" value="1">
-
+              <button class="cb" id="bmute"><svg id="vico" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg></button>
+              <input class="vslide" id="vslide" type="range" min="0" max="1" step=".02" value="1">
             </div>
-
-            <div class="cright">
-              <button class="cb" id="bfs">
-                <svg id="fsico" viewBox="0 0 24 24">
-                  <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/>
-                </svg>
-              </button>
-            </div>
-
+            <div class="cright"><button class="cb" id="bfs"><svg id="fsico" viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button></div>
           </div>
         </div>
-
       </div>
-
-      <!-- VIDEO INFORMATION -->
       <div class="vmeta" id="vmeta">
-
         <div class="vtitle" id="vtitle"></div>
         <div class="vtags" id="vtags"></div>
         <div class="vdesc" id="vdesc"></div>
-
         <button class="dlbtn" id="dlbtn" onclick="startDl()">
-          <svg viewBox="0 0 24 24">
-            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM11 11V5h2v6h1.17L12 13.17 9.83 11H11zM5 18h14v2H5z"/>
-          </svg>
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM11 11V5h2v6h1.17L12 13.17 9.83 11H11zM5 18h14v2H5z"/></svg>
           Unduh Video
         </button>
-
         <div class="dlbox" id="dlbox">
           <div class="dllbl" id="dllbl">Menyiapkan unduhan...</div>
-          <div class="dltrack">
-            <div class="dlfill" id="dlfill"></div>
-          </div>
+          <div class="dltrack"><div class="dlfill" id="dlfill"></div></div>
         </div>
-
       </div>
-
     </div>
-
-    <!-- SIDEBAR -->
     <div class="side">
       <div class="sidetitle">Rekomendasi</div>
       <div class="reclist" id="reclist"></div>
     </div>
-
   </div>
-
 </section>
 
-<!-- ALL VIDEOS -->
 <section class="lsec" id="lsec">
-
   <div class="lhdr">
     <div class="ltitle">Semua Episode</div>
     <div class="lpill" id="lpill"></div>
   </div>
-
   <div class="vgrid" id="vgrid"></div>
-
 </section>
-
 </div>
 
 <div class="toast" id="toast"></div>
@@ -903,6 +765,11 @@ video::-webkit-media-controls {display:none!important}
 <script src="videos.js"></script>
 
 <script>
+// Pengaman prox() kalo di videos.js belum ada
+if (typeof prox === "undefined") {
+  var prox = (url) => "https://proxy.alyzsaderz.workers.dev/?url=" + encodeURIComponent(url);
+}
+
 let curId=null;
 let curUrl=null;
 let curTitle='';
@@ -915,11 +782,9 @@ const vid=document.getElementById('vid');
 const pvid=document.getElementById('pvid');
 const pph=document.getElementById('pph');
 const cpwrap=document.getElementById('cpwrap');
-
 const pfill=document.getElementById('pfill');
 const pbuf=document.getElementById('pbuf');
 const ttime=document.getElementById('ttime');
-
 const pico=document.getElementById('pico');
 const cpico=document.getElementById('cpico');
 const vico=document.getElementById('vico');
@@ -927,44 +792,23 @@ const fsico=document.getElementById('fsico');
 
 const PLAY='M8 5v14l11-7z';
 const PAUSE='M6 19h4V5H6v14zm8-14v14h4V5h-4z';
-
 const VOL='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z';
-
 const MUTE='M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z';
-
 const FS_ON='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z';
 const FS_OFF='M5 16h3v3h2v-5H5v2zm3-8H5v2h5V5H8v3zm6 11h2v-3h3v-2h-5v5zm2-11V5h-2v5h5V8h-3z';
 
-const setPath=(el,path)=>{
-  el.innerHTML=`<path d="${path}"/>`;
-};
-
-const fmt=s=>{
-  s=isNaN(s)?0:Math.floor(s);
-  return Math.floor(s/60)+':'+
-    (s%60).toString().padStart(2,'0');
-};
-
-function shuffle(arr){
-  return arr.sort(()=>Math.random()-.5);
-}
-
-function getRandomVideos(excl,count){
-  return shuffle(videos.filter(v=>v.id!==excl)).slice(0,count);
-}
-
-/* WELCOME */
+const setPath=(el,path)=>{ el.innerHTML=`<path d="${path}"/>`; };
+const fmt=s=>{ s=isNaN(s)?0:Math.floor(s); return Math.floor(s/60)+':'+(s%60).toString().padStart(2,'0'); };
+function shuffle(arr){ return arr.sort(()=>Math.random()-.5); }
+function getRandomVideos(excl,count){ return shuffle(videos.filter(v=>v.id!==excl)).slice(0,count); }
 
 function masukAlyz(){
   document.getElementById('welcome').style.display='none';
   toast('Selamat datang di ALYZ PLAY');
-
   if(typeof videos!=='undefined' && videos.length){
     playVideo(shuffle([...videos])[0]);
   }
 }
-
-/* INITIALIZE */
 
 document.addEventListener('DOMContentLoaded',()=>{
   if(typeof videos==='undefined'||!videos.length){
@@ -972,399 +816,200 @@ document.addEventListener('DOMContentLoaded',()=>{
     toast('Data videos.js tidak ditemukan');
     return;
   }
-
   renderGrid();
   renderSidebar(null);
-
-  document.getElementById('lpill').textContent=
-    videos.length+' anime tersedia';
+  document.getElementById('lpill').textContent=videos.length+' anime tersedia';
 });
-
-/* RENDER GRID */
 
 function renderGrid(){
   const g=document.getElementById('vgrid');
   g.innerHTML='';
-
   shuffle([...videos]).forEach(v=>{
     const c=document.createElement('div');
-    c.className='vc';
-    c.id='vc-'+v.id;
-
-    const thumb=document.createElement('div');
-    thumb.className='vt';
-
+    c.className='vc'; c.id='vc-'+v.id;
+    const thumb=document.createElement('div'); thumb.className='vt';
     const img=document.createElement('img');
-    img.src=v.thumbnail;
-    img.loading='lazy';
-    img.alt=v.title||'Video';
-
+    img.src=v.thumbnail; img.loading='lazy'; img.alt=v.title||'Video';
     img.onerror=()=>img.style.display='none';
-
-    const duration=document.createElement('span');
-    duration.className='vdur';
-    duration.textContent=v.duration||'';
-
+    const duration=document.createElement('span'); duration.className='vdur'; duration.textContent=v.duration||'';
     thumb.append(img,duration);
-
-    const body=document.createElement('div');
-    body.className='vbody';
-
-    const title=document.createElement('div');
-    title.className='vtit';
-    title.textContent=v.title||'Untitled';
-
-    const genre=document.createElement('div');
-    genre.className='vgen';
-    genre.textContent=v.genre||'Anime';
-
-    const badge=document.createElement('span');
-    badge.className='vbadge';
-    badge.textContent='Ep '+v.id;
-
-    body.append(title,genre,badge);
-    c.append(thumb,body);
-
-    c.onclick=()=>{
-      playVideo(v);
-      go('psec');
-    };
-
+    const body=document.createElement('div'); body.className='vbody';
+    const title=document.createElement('div'); title.className='vtit'; title.textContent=v.title||'Untitled';
+    const genre=document.createElement('div'); genre.className='vgen'; genre.textContent=v.genre||'Anime';
+    const badge=document.createElement('span'); badge.className='vbadge'; badge.textContent='Ep '+v.id;
+    body.append(title,genre,badge); c.append(thumb,body);
+    c.onclick=()=>{ playVideo(v); go('psec'); };
     g.appendChild(c);
   });
 }
 
-/* SIDEBAR */
-
 function renderSidebar(excl){
   const l=document.getElementById('reclist');
   l.innerHTML='';
-
   getRandomVideos(excl,8).forEach(v=>{
-    const el=document.createElement('div');
-    el.className='rcard';
-    el.id='rc-'+v.id;
-
-    const thumb=document.createElement('div');
-    thumb.className='rthumb';
-
-    const img=document.createElement('img');
-    img.src=v.thumbnail;
-    img.loading='lazy';
-    img.alt=v.title||'Video';
-
+    const el=document.createElement('div'); el.className='rcard'; el.id='rc-'+v.id;
+    const thumb=document.createElement('div'); thumb.className='rthumb';
+    const img=document.createElement('img'); img.src=v.thumbnail; img.loading='lazy'; img.alt=v.title||'Video';
     thumb.appendChild(img);
-
-    const info=document.createElement('div');
-    info.className='rinfo';
-
-    const title=document.createElement('div');
-    title.className='rt';
-    title.textContent=v.title||'Untitled';
-
-    const genre=document.createElement('div');
-    genre.className='rg';
-    genre.textContent=v.genre||'Anime';
-
-    const duration=document.createElement('div');
-    duration.className='rd';
-    duration.textContent=v.duration||'';
-
-    info.append(title,genre,duration);
-    el.append(thumb,info);
-
-    el.onclick=()=>{
-      playVideo(v);
-      go('psec');
-    };
-
+    const info=document.createElement('div'); info.className='rinfo';
+    const title=document.createElement('div'); title.className='rt'; title.textContent=v.title||'Untitled';
+    const genre=document.createElement('div'); genre.className='rg'; genre.textContent=v.genre||'Anime';
+    const duration=document.createElement('div'); duration.className='rd'; duration.textContent=v.duration||'';
+    info.append(title,genre,duration); el.append(thumb,info);
+    el.onclick=()=>{ playVideo(v); go('psec'); };
     l.appendChild(el);
   });
 }
 
-/* PLAY VIDEO */
-
+/* PLAY VIDEO - DARI ALYZ PLAY LEWAT PROX */
 function playVideo(v){
   if(!v||!v.url)return;
-
   curId=v.id;
-  curUrl=v.url;
+  curUrl=prox(v.url); // PLAY + DOWNLOAD, dua-duanya dari ALYZ PLAY
   curTitle=v.title||'ALYZ VIDEO';
-
-  vid.src=v.url;
+  vid.src=prox(v.url);
   vid.load();
-
-  vid.play().catch(()=>{
-    toast('Tekan tombol play untuk memulai');
-  });
-
+  vid.play().catch(()=>{ toast('Tekan tombol play untuk memulai'); });
   pph.classList.add('off');
-
   const meta=document.getElementById('vmeta');
   meta.style.display='block';
-
   document.getElementById('vtitle').textContent=v.title||'';
   document.getElementById('vdesc').textContent=v.desc||'';
-
   document.getElementById('vtags').innerHTML='';
-
   [v.genre||'Anime',v.duration||''].filter(Boolean).forEach(t=>{
-    const tag=document.createElement('span');
-    tag.className='vtag';
-    tag.textContent=t;
+    const tag=document.createElement('span'); tag.className='vtag'; tag.textContent=t;
     document.getElementById('vtags').appendChild(tag);
   });
-
   resetDl();
-
-  document.querySelectorAll('.vc').forEach(c=>{
-    c.classList.remove('on');
-  });
-
+  document.querySelectorAll('.vc').forEach(c=>{ c.classList.remove('on'); });
   const vc=document.getElementById('vc-'+v.id);
   if(vc)vc.classList.add('on');
-
   renderSidebar(v.id);
-
   document.title=(v.title||'ALYZ VIDEO')+' — ALYZ PLAY';
   toast('Memutar: '+curTitle);
 }
 
-/* PLAY PAUSE */
-
 function togglePlay(){
   if(!curUrl)return;
-
-  if(vid.paused){
-    vid.play().catch(()=>toast('Video tidak dapat diputar'));
-  }else{
-    vid.pause();
-  }
+  if(vid.paused){ vid.play().catch(()=>toast('Video tidak dapat diputar')); } else { vid.pause(); }
 }
 
-pvid.addEventListener('click',e=>{
-  if(e.target.closest('.cbar'))return;
-  togglePlay();
-  showCtrl();
-});
+pvid.addEventListener('click',e=>{ if(e.target.closest('.cbar'))return; togglePlay(); showCtrl(); });
+document.getElementById('bplay').onclick=e=>{ e.stopPropagation(); togglePlay(); };
+document.getElementById('brw').onclick=e=>{ e.stopPropagation(); if(vid.duration){ vid.currentTime=Math.max(0,vid.currentTime-10); } };
+document.getElementById('bff').onclick=e=>{ e.stopPropagation(); if(vid.duration){ vid.currentTime=Math.min(vid.duration,vid.currentTime+10); } };
 
-document.getElementById('bplay').onclick=e=>{
-  e.stopPropagation();
-  togglePlay();
-};
-
-document.getElementById('brw').onclick=e=>{
-  e.stopPropagation();
-  if(vid.duration){
-    vid.currentTime=Math.max(0,vid.currentTime-10);
-  }
-};
-
-document.getElementById('bff').onclick=e=>{
-  e.stopPropagation();
-  if(vid.duration){
-    vid.currentTime=Math.min(vid.duration,vid.currentTime+10);
-  }
-};
-
-/* VIDEO EVENTS */
-
-vid.addEventListener('play',()=>{
-  setPath(pico,PAUSE);
-  setPath(cpico,PAUSE);
-  cpwrap.classList.remove('show');
-});
-
-vid.addEventListener('pause',()=>{
-  setPath(pico,PLAY);
-  setPath(cpico,PLAY);
-  cpwrap.classList.add('show');
-});
-
-vid.addEventListener('ended',()=>{
-  setPath(pico,PLAY);
-  setPath(cpico,PLAY);
-  cpwrap.classList.add('show');
-});
-
-vid.addEventListener('loadedmetadata',()=>{
-  ttime.textContent='0:00 / '+fmt(vid.duration);
-});
-
-vid.addEventListener('error',()=>{
-  if(curUrl)toast('Video gagal dimuat');
-});
-
-/* TIME */
+vid.addEventListener('play',()=>{ setPath(pico,PAUSE); setPath(cpico,PAUSE); cpwrap.classList.remove('show'); });
+vid.addEventListener('pause',()=>{ setPath(pico,PLAY); setPath(cpico,PLAY); cpwrap.classList.add('show'); });
+vid.addEventListener('ended',()=>{ setPath(pico,PLAY); setPath(cpico,PLAY); cpwrap.classList.add('show'); });
+vid.addEventListener('loadedmetadata',()=>{ ttime.textContent='0:00 / '+fmt(vid.duration); });
+vid.addEventListener('error',()=>{ if(curUrl)toast('Video gagal dimuat'); });
 
 vid.addEventListener('timeupdate',()=>{
   if(!vid.duration)return;
-
   const p=vid.currentTime/vid.duration*100;
   pfill.style.width=p+'%';
-
-  ttime.textContent=
-    fmt(vid.currentTime)+' / '+fmt(vid.duration);
+  ttime.textContent=fmt(vid.currentTime)+' / '+fmt(vid.duration);
 });
 
 vid.addEventListener('progress',()=>{
   if(vid.buffered.length&&vid.duration){
-    pbuf.style.width=
-      (vid.buffered.end(vid.buffered.length-1)/
-      vid.duration*100)+'%';
+    pbuf.style.width=(vid.buffered.end(vid.buffered.length-1)/vid.duration*100)+'%';
   }
 });
-
-/* SEEK */
 
 function seekAt(e){
   const r=document.getElementById('prog').getBoundingClientRect();
-
   const x=(e.clientX-r.left);
   const p=Math.max(0,Math.min(1,x/r.width));
-
-  if(vid.duration){
-    vid.currentTime=p*vid.duration;
-  }
+  if(vid.duration){ vid.currentTime=p*vid.duration; }
 }
-
-document.getElementById('prog').addEventListener('pointerdown',e=>{
-  isSeeking=true;
-  seekAt(e);
-});
-
-document.addEventListener('pointermove',e=>{
-  if(isSeeking)seekAt(e);
-});
-
-document.addEventListener('pointerup',()=>{
-  isSeeking=false;
-});
-
-/* VOLUME */
+document.getElementById('prog').addEventListener('pointerdown',e=>{ isSeeking=true; seekAt(e); });
+document.addEventListener('pointermove',e=>{ if(isSeeking)seekAt(e); });
+document.addEventListener('pointerup',()=>{ isSeeking=false; });
 
 const vslide=document.getElementById('vslide');
-
 vslide.addEventListener('input',()=>{
   vid.volume=parseFloat(vslide.value);
   vid.muted=vid.volume===0;
-
   setPath(vico,vid.muted?MUTE:VOL);
 });
-
 document.getElementById('bmute').onclick=e=>{
   e.stopPropagation();
-
   vid.muted=!vid.muted;
-
-  if(!vid.muted&&vid.volume===0){
-    vid.volume=.5;
-    vslide.value=.5;
-  }
-
+  if(!vid.muted&&vid.volume===0){ vid.volume=.5; vslide.value=.5; }
   setPath(vico,vid.muted?MUTE:VOL);
 };
-
-/* FULLSCREEN */
 
 document.getElementById('bfs').onclick=e=>{
   e.stopPropagation();
-
   if(!document.fullscreenElement){
-    const fn=pvid.requestFullscreen||
-      pvid.webkitRequestFullscreen;
-
+    const fn=pvid.requestFullscreen||pvid.webkitRequestFullscreen;
     if(fn)fn.call(pvid);
   }else{
-    const fn=document.exitFullscreen||
-      document.webkitExitFullscreen;
-
+    const fn=document.exitFullscreen||document.webkitExitFullscreen;
     if(fn)fn.call(document);
   }
 };
-
-document.addEventListener('fullscreenchange',()=>{
-  setPath(fsico,document.fullscreenElement?FS_OFF:FS_ON);
-});
-
-/* CONTROLS */
+document.addEventListener('fullscreenchange',()=>{ setPath(fsico,document.fullscreenElement?FS_OFF:FS_ON); });
 
 function showCtrl(){
   pvid.classList.add('show-ctrl');
   clearTimeout(ctrlT);
-
-  ctrlT=setTimeout(()=>{
-    if(!vid.paused){
-      pvid.classList.remove('show-ctrl');
-    }
-  },3000);
+  ctrlT=setTimeout(()=>{ if(!vid.paused){ pvid.classList.remove('show-ctrl'); } },3000);
 }
-
 pvid.addEventListener('mousemove',showCtrl);
 pvid.addEventListener('touchstart',showCtrl,{passive:true});
-
 pvid.addEventListener('mouseleave',()=>{
   clearTimeout(ctrlT);
-
-  ctrlT=setTimeout(()=>{
-    if(!vid.paused){
-      pvid.classList.remove('show-ctrl');
-    }
-  },400);
+  ctrlT=setTimeout(()=>{ if(!vid.paused){ pvid.classList.remove('show-ctrl'); } },400);
 });
 
-/* DOWNLOAD */
-
+/* DOWNLOAD - DARI ALYZ PLAY, BUKAN KE WEB ASLI */
 async function startDl(){
-  if(!curUrl)return;
-
+  if(!curUrl) return;
   const btn=document.getElementById('dlbtn');
   const box=document.getElementById('dlbox');
   const fill=document.getElementById('dlfill');
   const lbl=document.getElementById('dllbl');
-
   btn.disabled=true;
   box.classList.add('show');
-  fill.style.width='0%';
-  lbl.textContent='Menyiapkan unduhan...';
-
+  fill.style.width='10%';
+  lbl.textContent='Mengunduh dari ALYZ PLAY...';
   try{
+    // DOWNLOAD LEWAT WORKER LU (ALYZ PLAY), BUKAN WEB ASLI, TIDAK BUKA TAB BARU
     const response=await fetch(curUrl);
-
-    if(!response.ok)throw new Error('Fetch failed');
-
-    const blob=await response.blob();
-
+    if(!response.ok) throw new Error('Fetch failed');
+    const total = +response.headers.get('Content-Length') || 0;
+    const reader = response.body.getReader();
+    const chunks = [];
+    let loaded = 0;
+    while(true){
+      const {done, value} = await reader.read();
+      if(done) break;
+      chunks.push(value);
+      loaded += value.length;
+      if(total){
+        fill.style.width = Math.floor(loaded/total*100) + '%';
+        lbl.textContent = 'Mengunduh dari ALYZ PLAY... ' + Math.floor(loaded/total*100) + '%';
+      }
+    }
+    const blob = new Blob(chunks, {type:'video/mp4'});
     fill.style.width='100%';
     lbl.textContent='Unduhan selesai';
-
     const burl=URL.createObjectURL(blob);
     const a=document.createElement('a');
-
     a.href=burl;
     a.download=curTitle+'.mp4';
-
     document.body.appendChild(a);
     a.click();
     a.remove();
-
     setTimeout(()=>URL.revokeObjectURL(burl),5000);
     setTimeout(resetDl,2500);
-
   }catch(err){
+    lbl.textContent='Gagal download dari ALYZ PLAY, coba lagi';
     fill.style.width='100%';
-    lbl.textContent='Unduhan langsung tidak tersedia. Membuka video...';
-
-    const a=document.createElement('a');
-    a.href=curUrl;
-    a.target='_blank';
-    a.rel='noopener noreferrer';
-
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(resetDl,3000);
+    setTimeout(resetDl,2500);
   }
 }
 
@@ -1374,35 +1019,18 @@ function resetDl(){
   document.getElementById('dlfill').style.width='0%';
 }
 
-/* NAVIGATION */
-
 function go(id){
-  document.getElementById(id).scrollIntoView({
-    behavior:'smooth'
-  });
-
-  document.getElementById('navWatch').classList.toggle(
-    'on',id==='psec'
-  );
-
-  document.getElementById('navAll').classList.toggle(
-    'on',id==='lsec'
-  );
+  document.getElementById(id).scrollIntoView({ behavior:'smooth' });
+  document.getElementById('navWatch').classList.toggle('on',id==='psec');
+  document.getElementById('navAll').classList.toggle('on',id==='lsec');
 }
-
-/* TOAST */
 
 function toast(msg){
   const t=document.getElementById('toast');
-
   t.textContent=msg;
   t.classList.add('on');
-
   clearTimeout(toastT);
-
-  toastT=setTimeout(()=>{
-    t.classList.remove('on');
-  },2500);
+  toastT=setTimeout(()=>{ t.classList.remove('on'); },2500);
 }
 </script>
 
